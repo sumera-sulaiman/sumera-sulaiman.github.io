@@ -32,24 +32,97 @@
     <!-- 3. Who's visiting? -->
     <section id="visitor">
       <h2>Who's visiting?</h2>
-      <button>Recruiter</button>
-      <button>PhD supervisor</button>
-      <button>Fellow nerd</button>
+      <button data-visitor="recruiter">Recruiter</button>
+      <button data-visitor="phd">PhD supervisor</button>
+      <button data-visitor="nerd">Fellow nerd</button>
+      <p id="greeting" class="greeting"></p>
     </section>
 
     <!-- 4. Projects -->
     <section id="projects">
       <h2>Projects</h2>
-      <article class="card">
-        <h3>Sweden's EU ETS emissions by sector</h3>
-        <p>Python · Power BI</p>
-      </article>
+      <div class="grid">
+
+        <article class="card" style="--sdg: #3F7E44">
+          <p class="label">01 · SDG 13</p>
+          <h3>Sweden's EU ETS emissions by sector</h3>
+          <p>Emissions fell 19.7% from 2013 to 2025, but steel rose 45%.</p>
+          <p class="tools">Python · Power BI</p>
+          <a href="https://github.com/sumera-sulaiman/sweden-eu-ets-emissions">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #FD6925">
+          <p class="label">02 · SDG 9</p>
+          <h3>Is SSAB on track for its target?</h3>
+          <p>2025 emissions sit 22.5% above a straight-line path to its SBTi target.</p>
+          <p class="tools">Excel · SBTi</p>
+          <a href="https://github.com/sumera-sulaiman/ssab-sbti-target-pathway">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #3F7E44">
+          <p class="label">03 · SDG 13</p>
+          <h3>Axfood Scope 1–3 inventory</h3>
+          <p>Scope 3 makes up 99.8% of the food retailer's emissions, and food alone 78%.</p>
+          <p class="tools">Excel · GHG Protocol</p>
+          <a href="https://github.com/sumera-sulaiman/axfood-scope1-3-inventory">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #BF8B2E">
+          <p class="label">04 · SDG 12</p>
+          <h3>H&amp;M double materiality assessment</h3>
+          <p>My scores matched H&amp;M's own assessment on 7 of 10 ESRS topics.</p>
+          <p class="tools">Excel · CSRD / ESRS</p>
+          <a href="https://github.com/sumera-sulaiman/hm-double-materiality">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #FD9D24">
+          <p class="label">05 · SDG 11</p>
+          <h3>Norrköping cloudburst flood risk</h3>
+          <p>65% of 166 schools and care facilities get 10 cm or more of water in the cloudburst model.</p>
+          <p class="tools">QGIS</p>
+          <a href="https://github.com/sumera-sulaiman/norrkoping-cloudburst-flood-risk">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #BF8B2E">
+          <p class="label">06 · SDG 12</p>
+          <h3>Carbon footprint of a steel flask</h3>
+          <p>One 1-litre flask comes to about 2.1&nbsp;kg CO₂e from cradle to gate.</p>
+          <p class="tools">openLCA · ISO 14067</p>
+          <a href="https://github.com/sumera-sulaiman/steel-flask-carbon-footprint">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #BF8B2E">
+          <p class="label">07 · SDG 12</p>
+          <h3>Waste reporting: Electrolux vs Husqvarna</h3>
+          <p>Not recycled: 2.5% of Electrolux's waste versus 29% of Husqvarna's.</p>
+          <p class="tools">Excel · GRI 306 · ESRS E5</p>
+          <a href="https://github.com/sumera-sulaiman/waste-reporting-gri306-esrs-e5">View on GitHub →</a>
+        </article>
+
+        <article class="card" style="--sdg: #BF8B2E">
+          <p class="label">08 · SDG 12</p>
+          <h3>EU packaging waste dashboard</h3>
+          <p>EU packaging recycling reached 67.4% in 2023, and Sweden rose from 59.6% to 68.5%.</p>
+          <p class="tools">Excel · Eurostat</p>
+          <a href="https://github.com/sumera-sulaiman/eu-packaging-waste-dashboard">View on GitHub →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4b. Thesis -->
+    <section id="thesis">
+      <p class="label">Master's thesis · Grade A</p>
+      <h2>Architectural constraints and enablers of component-level circular design</h2>
+      <p>A case study of a Bosch liquid water-propane heat pump, carried out with Bosch Thermoteknik in Tranås.</p>
+      <a href="https://github.com/sumera-sulaiman/sumera-sulaiman">Read the public version on GitHub →</a>
     </section>
 
     <!-- 5. About -->
     <section id="about">
       <h2>About</h2>
-      <p>Coming soon.</p>
+      <p>I'm a civil engineer turned environmental scientist. An environmental engineering course in my bachelor's at BITS Pilani Dubai made me want to explore the field, and my MSc in Science for Sustainable Development at Linköping University took me there.</p>
+      <p>At Bosch Thermoteknik I worked in HSE and then wrote my master's thesis on circular design. Since graduating I've been building small projects on emissions, climate risk, reporting and carbon footprints, one question at a time.</p>
     </section>
 
     <!-- 6. Contact -->
@@ -66,5 +139,6 @@
     <p>Drawn by S. Sulaiman · Sheet 01 / 01 · 2026</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
