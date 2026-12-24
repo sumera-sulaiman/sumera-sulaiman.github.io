@@ -34,3 +34,31 @@ buttons.forEach(function (button) {
     document.getElementById(orders[visitor][0]).scrollIntoView({ behavior: "smooth" });
   });
 });
+// ---------- Scan-to-open landing ----------
+const landing = document.querySelector("#landing");
+const openButton = document.querySelector("#open-passport");
+
+document.body.classList.add("locked");
+
+openButton.addEventListener("click", function () {
+  landing.classList.add("opened");
+  document.body.classList.remove("locked");
+});
+
+// ---------- Life-cycle scroll bar ----------
+const fill = document.querySelector("#lifecycle-fill");
+const stages = document.querySelectorAll("#lifecycle li");
+
+function updateLifecycle() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+  fill.style.width = (progress * 100) + "%";
+
+  const current = Math.min(stages.length - 1, Math.floor(progress * stages.length));
+  stages.forEach(function (stage, index) {
+    stage.classList.toggle("current", index === current);
+  });
+}
+
+window.addEventListener("scroll", updateLifecycle);
+updateLifecycle();

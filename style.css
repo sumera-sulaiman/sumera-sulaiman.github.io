@@ -125,3 +125,109 @@ footer {
   padding-top: 16px;
   padding-bottom: 32px;
 }
+/* ---------- Scan-to-open landing ---------- */
+#landing {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+#landing.opened {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.passport {
+  border: 1px solid var(--ink);
+  padding: 32px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.passport h2 {
+  margin: 8px 0 24px;
+}
+
+.passport table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.passport th,
+.passport td {
+  border-top: 1px solid var(--ink);
+  padding: 8px 0;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.passport th {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: 40%;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+/* ---------- Life-cycle scroll bar ---------- */
+body {
+  padding-top: 28px;
+}
+
+#lifecycle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  z-index: 50;
+}
+
+#lifecycle-fill {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 0;
+  background: var(--ink);
+}
+
+#lifecycle ol {
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: 0 16px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#lifecycle li {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #999999;
+  transition: color 0.3s;
+}
+
+#lifecycle li.current {
+  color: var(--ink);
+}
