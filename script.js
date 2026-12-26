@@ -163,14 +163,14 @@ window.addEventListener("load", function () {
       .concat(performance.getEntriesByType("resource"));
 
     entries.forEach(function (entry) {
-      bytes += entry.transferSize || entry.encodedBodySize || 0;
+      bytes += entry.encodedBodySize || entry.transferSize || 0;
     });
 
     const weightLine = document.querySelector("#page-weight");
 
     if (bytes > 0) {
       const kilobytes = Math.round(bytes / 1024);
-      weightLine.textContent = "Page weight · " + kilobytes + " KB · built light on purpose: no frameworks, no trackers";
+      weightLine.textContent = "Code weight · " + kilobytes + " KB · built light on purpose: no frameworks, no trackers";
     } else {
       weightLine.textContent = "Built light on purpose: no frameworks, no trackers";
     }
