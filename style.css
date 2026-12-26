@@ -231,6 +231,7 @@ body {
 #lifecycle li.current {
   color: var(--ink);
 }
+
 /* ---------- Exploded cards ---------- */
 .card {
   position: relative;
@@ -298,4 +299,199 @@ body {
   .card::after {
     transition: none;
   }
+}
+
+/* ---------- Skills materiality matrix ---------- */
+#skills {
+  order: 5;
+}
+
+.matrix-note {
+  max-width: 640px;
+}
+
+.matrix {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  margin: 48px 0 56px 48px;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.threshold-x {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #999999;
+}
+
+.threshold-y {
+  position: absolute;
+  bottom: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #999999;
+}
+
+.quadrant {
+  position: absolute;
+  top: 8px;
+  left: calc(50% + 10px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #999999;
+}
+
+.dot,
+.dot:hover,
+.dot.active {
+  position: absolute;
+  left: calc((var(--x) - 1) / 4 * 100%);
+  bottom: calc((var(--y) - 1) / 4 * 100%);
+  transform: translate(-6px, 8px);
+  padding: 0 0 0 18px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.dot.framework::before {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+.dot:hover::before,
+.dot:focus::before {
+  transform: scale(1.6);
+}
+
+/* labels near the right edge go on the left of their dot */
+.dot.flip,
+.dot.flip:hover {
+  padding: 0 18px 0 0;
+  transform: translate(calc(-100% + 6px), 8px);
+}
+
+.dot.flip::before {
+  left: auto;
+  right: 0;
+}
+
+.axis {
+  position: absolute;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.axis-x {
+  right: 0;
+  bottom: -32px;
+}
+
+.axis-y {
+  left: -28px;
+  bottom: 0;
+  transform-origin: left bottom;
+  transform: rotate(-90deg);
+}
+
+.legend {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ---------- Night mode ---------- */
+body {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+  --ink: #F4F4F2;
+  --paper: #111111;
+  --soft: #2A2A2A;
+}
+
+/* buttons follow the colour variables in both modes */
+button {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+button:hover,
+button.active {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+#theme-toggle {
+  margin-left: 24px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+/* ---------- Swedish word of the day ---------- */
+.swedish {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.swedish em {
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* ---------- Download button ---------- */
+.download {
+  display: inline-block;
+  margin: 24px 0 8px;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.download:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.file-info {
+  margin-left: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #999999;
 }
