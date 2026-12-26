@@ -5,11 +5,7 @@ const greetings = {
   nerd: "Hej, fellow nerd! Straight to the data. Every project links to its GitHub repo."
 };
 
-const orders = {
-  recruiter: ["projects", "about", "thesis"],
-  phd: ["thesis", "projects", "about"],
-  nerd: ["projects", "thesis", "about"]
-};
+const orders = { recruiter: ["projects","skills","about","thesis"], phd: ["thesis","projects","skills","about"], nerd: ["projects","skills","thesis","about"] };
 
 const buttons = document.querySelectorAll("#visitor button");
 const greeting = document.querySelector("#greeting");

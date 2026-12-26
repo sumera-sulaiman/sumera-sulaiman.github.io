@@ -513,3 +513,25 @@ button.active {
   display: inline-block;
   white-space: nowrap;
 }
+/* ---------- Phone polish ---------- */
+.logo {
+  white-space: nowrap;
+}
+
+/* phones keep hover after a tap, so only show hover on devices with a mouse */
+@media (hover: none) {
+  button:hover {
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  button.active {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .download:hover {
+    color: var(--ink);
+    background: var(--paper);
+  }
+}
