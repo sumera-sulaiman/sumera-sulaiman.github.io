@@ -503,3 +503,13 @@ button.active {
   letter-spacing: 0.08em;
   color: #999999;
 }
+
+/* ---------- Phone fixes ---------- */
+#visitor button {
+  margin: 0 8px 8px 0;
+}
+
+.file-info {
+  display: inline-block;
+  white-space: nowrap;
+}

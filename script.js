@@ -163,7 +163,9 @@ window.addEventListener("load", function () {
       .concat(performance.getEntriesByType("resource"));
 
     entries.forEach(function (entry) {
-      bytes += entry.encodedBodySize || entry.transferSize || 0;
+      if (entry.name.startsWith(location.origin)) {
+        bytes += entry.encodedBodySize || entry.transferSize || 0;
+      }
     });
 
     const weightLine = document.querySelector("#page-weight");
