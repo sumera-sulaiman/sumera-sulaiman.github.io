@@ -302,10 +302,6 @@ body {
 }
 
 /* ---------- Skills materiality matrix ---------- */
-#skills {
-  order: 5;
-}
-
 .matrix-note {
   max-width: 640px;
 }
