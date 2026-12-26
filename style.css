@@ -1143,3 +1143,17 @@ body.locked {
     stroke-dashoffset: 0;
   }
 }
+
+/* ---------- Passport polish ---------- */
+.signature {
+  font-size: clamp(20px, 5vw, 26px);
+  white-space: nowrap;
+}
+
+.purpose-label {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(248, 244, 234, 0.85);
+  color: #2F4A3A;
+}
