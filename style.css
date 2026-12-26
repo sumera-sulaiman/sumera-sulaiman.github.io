@@ -231,3 +231,71 @@ body {
 #lifecycle li.current {
   color: var(--ink);
 }
+/* ---------- Exploded cards ---------- */
+.card {
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card > * {
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+/* the dashed assembly axis */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  bottom: 16px;
+  border-left: 1px dashed var(--ink);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 8px 8px 0 var(--soft);
+}
+
+.card:hover::after,
+.card:focus-within::after {
+  opacity: 1;
+}
+
+/* each part moves out a little further, like an exploded drawing */
+.card:hover .label,
+.card:focus-within .label {
+  transform: translate(8px, -5px);
+}
+
+.card:hover h3,
+.card:focus-within h3 {
+  transform: translateX(12px);
+}
+
+.card:hover p:not(.label):not(.tools),
+.card:focus-within p:not(.label):not(.tools) {
+  transform: translateX(16px);
+}
+
+.card:hover .tools,
+.card:focus-within .tools {
+  transform: translateX(24px);
+}
+
+.card:hover a,
+.card:focus-within a {
+  transform: translateX(32px);
+}
+
+/* people who turn off animations in their settings get a calm version */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card > *,
+  .card::after {
+    transition: none;
+  }
+}
