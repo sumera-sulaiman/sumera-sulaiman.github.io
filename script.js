@@ -211,7 +211,7 @@ scanButton.addEventListener("click", function () {
     landing.classList.remove("scanning");
     landing.classList.add("verified-state");
     scanStatus.textContent = "Verified · välkommen in";
-  }, 1800);
+  }, 3200);
 
   setTimeout(function () {
     landing.classList.add("opened");
@@ -223,7 +223,7 @@ scanButton.addEventListener("click", function () {
         visitorButton.click();
       }
     }
-  }, 3000);
+  }, 4700);
 });
 
 // ---------- Departure card ----------

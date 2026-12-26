@@ -632,7 +632,7 @@ body.locked {
 }
 
 #landing {
-  --w: min(440px, 88vw);
+  --w: min(440px, 88vw, calc(67vh - 90px));
   --h: calc(var(--w) * 0.74);
   position: fixed;
   inset: 0;
@@ -781,7 +781,7 @@ body.locked {
 
 #landing.scanning .scan-line {
   opacity: 1;
-  animation: scan 0.9s ease-in-out infinite alternate;
+  animation: scan 1.3s ease-in-out infinite alternate;
 }
 
 @keyframes scan {
