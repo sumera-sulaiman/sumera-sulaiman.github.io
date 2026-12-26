@@ -168,13 +168,35 @@ window.addEventListener("load", function () {
 // ---------- Passport landing ----------
 const landing = document.querySelector("#landing");
 const cover = document.querySelector("#cover");
+const coverBack = document.querySelector(".cover-back");
 const scanButton = document.querySelector("#scan-button");
 const scanStatus = document.querySelector("#scan-status");
+const purposeChips = document.querySelectorAll(".purpose-chip");
+let chosenPurpose = null;
 
 document.body.classList.add("locked");
 
+// today's date on the entry stamp
+document.querySelector("#entry-date").textContent = "Entry · " +
+  new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
 cover.addEventListener("click", function () {
   landing.classList.add("is-open");
+});
+
+// purpose of visit
+purposeChips.forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    purposeChips.forEach(function (c) { c.classList.remove("chosen"); });
+    chip.classList.add("chosen");
+    chosenPurpose = chip.dataset.purpose;
+  });
+});
+
+// hologram follows the cursor
+landing.addEventListener("pointermove", function (event) {
+  const percent = 120 - (event.clientX / window.innerWidth) * 140;
+  coverBack.style.setProperty("--sheen", percent + "%");
 });
 
 scanButton.addEventListener("click", function () {
@@ -188,11 +210,45 @@ scanButton.addEventListener("click", function () {
   setTimeout(function () {
     landing.classList.remove("scanning");
     landing.classList.add("verified-state");
-    scanStatus.textContent = "Verified · welcome in";
+    scanStatus.textContent = "Verified · välkommen in";
   }, 1800);
 
   setTimeout(function () {
     landing.classList.add("opened");
     document.body.classList.remove("locked");
+
+    if (chosenPurpose) {
+      const visitorButton = document.querySelector('#visitor button[data-visitor="' + chosenPurpose + '"]');
+      if (visitorButton) {
+        visitorButton.click();
+      }
+    }
   }, 3000);
+});
+
+// ---------- Departure card ----------
+const departureForm = document.querySelector("#departure-form");
+const formStatus = document.querySelector("#form-status");
+
+departureForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  formStatus.textContent = "Sending…";
+
+  try {
+    const response = await fetch(departureForm.action, {
+      method: "POST",
+      body: new FormData(departureForm),
+      headers: { Accept: "application/json" }
+    });
+
+    if (response.ok) {
+      departureForm.classList.add("sent");
+      formStatus.textContent = "Thank you! Your card is on its way to me.";
+      departureForm.reset();
+    } else {
+      formStatus.textContent = "Something went wrong. Please try again, or message me on LinkedIn.";
+    }
+  } catch (error) {
+    formStatus.textContent = "Couldn't send right now. Please try again later.";
+  }
 });

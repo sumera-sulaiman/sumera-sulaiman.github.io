@@ -475,12 +475,165 @@ button.active {
   }
 }
 
+/* ---------- Departure card ---------- */
+#departure {
+  order: 9;
+}
+
+.departure-card {
+  position: relative;
+  max-width: 640px;
+  padding: 28px;
+  border: 1px dashed var(--ink);
+  background: var(--paper);
+}
+
+.departure-card fieldset {
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+
+.departure-card legend,
+.field {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rating-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rating-options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rating-options span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rating-options input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.rating-options input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.rating-ends {
+  display: flex;
+  justify-content: space-between;
+  max-width: 240px;
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 20px;
+}
+
+.gotcha {
+  display: none;
+}
+
+.form-status {
+  min-height: 18px;
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.received {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 6px 12px;
+  border: 2px solid #3F7E44;
+  color: #3F7E44;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: rotate(-8deg) scale(2.2);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.received small {
+  display: block;
+  font-size: 9px;
+}
+
+.departure-card.sent .received {
+  opacity: 0.9;
+  transform: rotate(-8deg) scale(1);
+}
+
 /* ---------- Passport landing ---------- */
 body.locked {
   overflow: hidden;
 }
 
 #landing {
+  --w: min(440px, 88vw);
+  --h: calc(var(--w) * 0.74);
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -488,7 +641,7 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 24px;
   padding: 24px;
   overflow: hidden;
   background: #F2EEE3;
@@ -510,8 +663,6 @@ body.locked {
 }
 
 .book {
-  --w: min(440px, 88vw);
-  --h: calc(var(--w) * 0.68);
   position: relative;
   width: var(--w);
   height: var(--h);
@@ -519,7 +670,8 @@ body.locked {
   transition: transform 1s ease;
 }
 
-#landing.is-open .book {
+#landing.is-open .book,
+#landing.is-open .purpose {
   transform: translateY(calc(var(--h) / 2));
 }
 
@@ -550,17 +702,26 @@ body.locked {
   inset: 0;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
   gap: 4px 14px;
-  padding: 14px 18px;
+  padding: 14px 18px 12px;
 }
 
 .page-head {
   grid-column: 1 / -1;
   margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(15px, 4vw, 18px);
+  font-family: "Allura", cursive;
+  font-size: clamp(24px, 6.5vw, 30px);
+  line-height: 1;
+}
+
+.page-head small {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8A8370;
 }
 
 .fields {
@@ -578,6 +739,7 @@ body.locked {
 
 .fields dd {
   margin: 0 0 4px;
+  font-family: "Playfair Display", serif;
   font-size: clamp(10px, 2.8vw, 12px);
   line-height: 1.25;
 }
@@ -587,13 +749,13 @@ body.locked {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .qr-box {
   position: relative;
-  width: clamp(64px, 20vw, 88px);
-  height: clamp(64px, 20vw, 88px);
+  width: clamp(60px, 18vw, 84px);
+  height: clamp(60px, 18vw, 84px);
   padding: 4px;
   background: #FFFFFF;
   border: 1px solid #CFC6B0;
@@ -645,10 +807,23 @@ body.locked {
   min-height: 12px;
   margin: 0;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 8px;
   letter-spacing: 0.08em;
   text-align: center;
   color: #3F7E44;
+}
+
+/* machine-readable lines, like a real passport */
+.mrz {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: clamp(7px, 2vw, 9px);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: #6F6957;
 }
 
 /* the cover: flips up like a real passport */
@@ -688,7 +863,7 @@ body.locked {
   gap: 12px;
   background: #2F4A3A;
   color: #D9C68F;
-  animation: glow 2.4s ease-in-out infinite;
+  animation: glow 2.2s ease-in-out infinite;
 }
 
 .cover-front::before {
@@ -696,16 +871,40 @@ body.locked {
 }
 
 .cover-title {
-  font-family: var(--serif);
-  font-size: clamp(20px, 6vw, 26px);
-  line-height: 1.1;
-  letter-spacing: 0.04em;
+  font-family: "Allura", cursive;
+  font-size: clamp(40px, 11vw, 56px);
+  line-height: 1;
   text-align: center;
 }
 
+.cover-title small {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(10px, 3vw, 13px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* the leaf emblem draws itself */
 .emblem {
   width: 52px;
   height: 52px;
+}
+
+.emblem circle,
+.emblem path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.8s ease forwards 0.3s;
+}
+
+.emblem path {
+  animation-delay: 1s;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
 }
 
 .cover-sub {
@@ -715,14 +914,15 @@ body.locked {
   text-transform: uppercase;
 }
 
+/* medium glow: clear but calm */
 @keyframes glow {
   0%, 100% {
     transform: translateY(0);
     box-shadow: 0 14px 36px rgba(40, 50, 30, 0.35), 0 0 0 0 rgba(217, 198, 143, 0);
   }
   50% {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(40, 50, 30, 0.35), 0 0 0 8px rgba(217, 198, 143, 0.35);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 42px rgba(40, 50, 30, 0.38), 0 0 0 12px rgba(217, 198, 143, 0.45);
   }
 }
 
@@ -730,8 +930,9 @@ body.locked {
   animation: none;
 }
 
-/* top page (back of the cover): photo and stamp */
+/* top page (back of the cover): photo, stamp and hologram */
 .cover-back {
+  --sheen: 120%;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -739,6 +940,35 @@ body.locked {
   overflow: hidden;
   transform: rotateX(180deg);
   text-align: left;
+}
+
+.cover-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(115deg,
+    transparent 30%,
+    rgba(255, 170, 210, 0.28) 42%,
+    rgba(170, 220, 255, 0.32) 50%,
+    rgba(190, 255, 190, 0.28) 58%,
+    transparent 70%);
+  background-size: 260% 100%;
+  background-position: var(--sheen) 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: background-position 0.15s linear;
+}
+
+@media (hover: none) {
+  #landing.is-open .cover-back::after {
+    animation: sheen 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes sheen {
+  0%, 100% { background-position: 120% 0; }
+  50% { background-position: -20% 0; }
 }
 
 .photo {
@@ -751,8 +981,8 @@ body.locked {
 }
 
 .side-title {
-  font-family: var(--serif);
-  font-size: clamp(20px, 6vw, 28px);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(18px, 5vw, 24px);
   line-height: 1.05;
   color: #2B2B2B;
 }
@@ -765,6 +995,15 @@ body.locked {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8A8370;
+}
+
+.signature {
+  display: block;
+  margin-top: 2px;
+  font-family: "Allura", cursive;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1;
+  color: #2F4A3A;
 }
 
 .stamp {
@@ -780,8 +1019,8 @@ body.locked {
 
 .verified {
   position: absolute;
-  right: 18px;
-  bottom: 16px;
+  right: 16px;
+  bottom: 14px;
   padding: 6px 10px;
   border: 2px solid #3F7E44;
   color: #3F7E44;
@@ -806,6 +1045,63 @@ body.locked {
   transform: rotate(-8deg) scale(1);
 }
 
+/* soft thump when the VERIFIED stamp lands */
+#landing.verified-state .book {
+  animation: thump 0.4s ease 0.12s;
+}
+
+@keyframes thump {
+  0%   { transform: translateY(calc(var(--h) / 2)); }
+  35%  { transform: translateY(calc(var(--h) / 2 + 5px)) scale(0.985); }
+  65%  { transform: translateY(calc(var(--h) / 2 - 2px)) scale(1.005); }
+  100% { transform: translateY(calc(var(--h) / 2)); }
+}
+
+/* purpose of visit, like at border control */
+.purpose {
+  position: relative;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease 0.6s, transform 1s ease;
+}
+
+#landing.is-open .purpose {
+  opacity: 1;
+  visibility: visible;
+}
+
+.purpose-label {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5E6B48;
+}
+
+.purpose-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#landing .purpose-chip {
+  padding: 6px 14px;
+  border: 1px solid #2F4A3A;
+  border-radius: 20px;
+  background: #F8F4EA;
+  color: #2F4A3A;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+#landing .purpose-chip.chosen {
+  background: #2F4A3A;
+  color: #F8F4EA;
+}
+
 .landing-hint {
   position: relative;
   margin: 0;
@@ -814,28 +1110,36 @@ body.locked {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #5E6B48;
-  animation: blink 2.4s ease-in-out infinite;
+  animation: blink 2.2s ease-in-out infinite;
   transition: opacity 0.4s ease;
 }
 
 @keyframes blink {
-  50% { opacity: 0.4; }
+  50% { opacity: 0.35; }
 }
 
 #landing.is-open .landing-hint {
-  opacity: 0;
-  animation: none;
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #landing,
   .book,
-  .cover {
+  .cover,
+  .purpose {
     transition-duration: 0.01s;
   }
 
   .cover-front,
-  .landing-hint {
+  .landing-hint,
+  #landing.verified-state .book,
+  .cover-back::after {
     animation: none;
+  }
+
+  .emblem circle,
+  .emblem path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
