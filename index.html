@@ -9,19 +9,59 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="landing">
-    <div class="passport">
-      <p class="label">Digital Product Passport</p>
-      <h2>Sumera Sulaiman S</h2>
-      <table>
-        <tr><th>Model</th><td>SUS-2026</td></tr>
-        <tr><th>Assembled in</th><td>Linköping, Sweden</td></tr>
-        <tr><th>Core materials</th><td>MSc Science for Sustainable Development · BE Civil Engineering</td></tr>
-        <tr><th>Components</th><td>8 projects + 1 thesis</td></tr>
-        <tr><th>Status</th><td>Ready for deployment</td></tr>
-      </table>
-      <button id="open-passport">Scan to open ↗</button>
+    <div id="landing">
+    <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#DCDACB" d="M0,170 C220,120 420,150 640,130 C880,105 1100,140 1440,110 L1440,320 L0,320 Z"/>
+      <path fill="#BDC1AC" d="M0,210 C260,170 480,200 720,180 C960,160 1200,195 1440,170 L1440,320 L0,320 Z"/>
+      <path fill="#8F9878" d="M0,250 C300,215 520,245 780,230 C1040,215 1240,240 1440,225 L1440,320 L0,320 Z"/>
+      <path fill="#5E6B48" d="M0,285 C320,260 600,290 900,275 C1150,262 1300,280 1440,272 L1440,320 L0,320 Z"/>
+    </svg>
+
+    <div class="book">
+      <div class="page details">
+        <p class="page-head">Digital Product Passport</p>
+        <dl class="fields">
+          <dt>Name</dt><dd>Sumera Sulaiman S</dd>
+          <dt>Assembled in</dt><dd>Linköping, Sweden</dd>
+          <dt>Core materials</dt><dd>MSc Sustainable Development · BE Civil Engineering</dd>
+          <dt>Components</dt><dd>8 projects + 1 thesis</dd>
+          <dt>Status</dt><dd>Ready for deployment</dd>
+        </dl>
+        <div class="qr-area">
+          <div class="qr-box">
+            <img src="images/passport-qr.svg" alt="QR code for sumera-sulaiman.github.io" width="88" height="88">
+            <span class="scan-line"></span>
+          </div>
+          <button id="scan-button">Scan to enter ↗</button>
+          <p class="scan-status" id="scan-status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <button class="cover" id="cover" aria-label="Open the passport">
+        <span class="cover-front">
+          <span class="cover-title">Digital Product<br>Passport</span>
+          <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M30 46 V16 M30 32 C24 28 20 24 19 18 C26 19 29 24 30 32 M30 27 C36 23 40 19 41 13 C34 14 31 19 30 27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span class="cover-sub">Model SUS-2026</span>
+        </span>
+        <span class="cover-back">
+          <img class="photo" src="images/passport-photo.jpg" alt="Sumera Sulaiman S" width="400" height="500">
+          <span class="side-title">Sumera<br><em>Sulaiman S</em><small>Model SUS-2026</small></span>
+          <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="stamp-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <text font-family="monospace" font-size="9" letter-spacing="2" fill="currentColor"><textPath href="#stamp-circle">LINKÖPING · SWEDEN · ISSUED ·</textPath></text>
+            <text x="50" y="55" text-anchor="middle" font-family="monospace" font-size="12" fill="currentColor">2026</text>
+          </svg>
+          <span class="verified">Verified ✓<small>Access granted</small></span>
+        </span>
+      </button>
     </div>
+
+    <p class="landing-hint">Tap the passport to open</p>
   </div>
 
   <div id="lifecycle">

@@ -30,16 +30,6 @@ buttons.forEach(function (button) {
     document.getElementById(orders[visitor][0]).scrollIntoView({ behavior: "smooth" });
   });
 });
-// ---------- Scan-to-open landing ----------
-const landing = document.querySelector("#landing");
-const openButton = document.querySelector("#open-passport");
-
-document.body.classList.add("locked");
-
-openButton.addEventListener("click", function () {
-  landing.classList.add("opened");
-  document.body.classList.remove("locked");
-});
 
 // ---------- Life-cycle scroll bar ----------
 const fill = document.querySelector("#lifecycle-fill");
@@ -173,4 +163,36 @@ window.addEventListener("load", function () {
       weightLine.textContent = "Built light on purpose: no frameworks, no trackers";
     }
   }, 500);
+});
+
+// ---------- Passport landing ----------
+const landing = document.querySelector("#landing");
+const cover = document.querySelector("#cover");
+const scanButton = document.querySelector("#scan-button");
+const scanStatus = document.querySelector("#scan-status");
+
+document.body.classList.add("locked");
+
+cover.addEventListener("click", function () {
+  landing.classList.add("is-open");
+});
+
+scanButton.addEventListener("click", function () {
+  if (landing.classList.contains("scanning") || landing.classList.contains("verified-state")) {
+    return;
+  }
+
+  landing.classList.add("scanning");
+  scanStatus.textContent = "Scanning…";
+
+  setTimeout(function () {
+    landing.classList.remove("scanning");
+    landing.classList.add("verified-state");
+    scanStatus.textContent = "Verified · welcome in";
+  }, 1800);
+
+  setTimeout(function () {
+    landing.classList.add("opened");
+    document.body.classList.remove("locked");
+  }, 3000);
 });
