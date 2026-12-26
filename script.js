@@ -62,3 +62,117 @@ function updateLifecycle() {
 
 window.addEventListener("scroll", updateLifecycle);
 updateLifecycle();
+
+// ---------- Night mode ----------
+const themeToggle = document.querySelector("#theme-toggle");
+
+function setTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeToggle.textContent = dark ? "☀ Day" : "☾ Night";
+  themeToggle.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+}
+
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("theme");
+} catch (error) {}
+
+setTheme(savedTheme === "dark");
+
+themeToggle.addEventListener("click", function () {
+  const dark = !document.body.classList.contains("dark");
+  setTheme(dark);
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch (error) {}
+});
+
+// ---------- Swedish word of the day ----------
+const swedishWords = [
+  // from my booklet
+  ["utsläpp", "emissions"],
+  ["mål", "target"],
+  ["värdekedja", "value chain"],
+  ["väsentlighet", "materiality"],
+  ["skyfall", "cloudburst"],
+  ["koldioxidavtryck", "carbon footprint"],
+  ["avfall", "waste"],
+  ["cirkulär", "circular"],
+  ["återbruk", "reuse"],
+  ["delar", "parts"],
+  ["kvalitet", "quality"],
+
+  // sustainability terms
+  ["hållbarhet", "sustainability"],
+  ["hållbar utveckling", "sustainable development"],
+  ["klimat", "climate"],
+  ["klimatförändringar", "climate change"],
+  ["växthusgaser", "greenhouse gases"],
+  ["koldioxid", "carbon dioxide"],
+  ["förnybar energi", "renewable energy"],
+  ["energieffektivitet", "energy efficiency"],
+  ["fossilfri", "fossil-free"],
+  ["klimatneutral", "climate neutral"],
+  ["vindkraft", "wind power"],
+  ["solenergi", "solar energy"],
+  ["cirkulär ekonomi", "circular economy"],
+  ["återvinning", "recycling"],
+  ["källsortering", "sorting waste at home"],
+  ["pant", "deposit on bottles and cans"],
+  ["miljö", "environment"],
+  ["miljöpåverkan", "environmental impact"],
+  ["biologisk mångfald", "biodiversity"],
+  ["livscykelanalys", "life cycle assessment"],
+  ["hållbarhetsrapport", "sustainability report"],
+  ["översvämning", "flood"],
+  ["allemansrätten", "the right to roam in nature"],
+
+  // everyday Swedish
+  ["hej", "hi"],
+  ["tack", "thank you"],
+  ["välkommen", "welcome"],
+  ["god morgon", "good morning"],
+  ["ha det bra", "take care"],
+  ["ursäkta", "excuse me"],
+  ["varsågod", "here you go"],
+  ["självklart", "of course"],
+  ["jättebra", "really good"],
+  ["snart", "soon"],
+  ["kaffe", "coffee"],
+  ["fika", "a coffee break, but better"],
+  ["lagom", "just the right amount"],
+  ["mysig", "cosy"],
+  ["kollega", "colleague"],
+  ["möte", "meeting"],
+  ["jobb", "job"],
+  ["helg", "weekend"]
+];
+
+const today = new Date();
+const startOfYear = new Date(today.getFullYear(), 0, 0);
+const dayOfYear = Math.floor((today - startOfYear) / 86400000);
+const word = swedishWords[dayOfYear % swedishWords.length];
+
+document.querySelector("#swedish-word").innerHTML = "<em>" + word[0] + "</em>, " + word[1]; 
+
+// ---------- Page-weight footer ----------
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    let bytes = 0;
+    const entries = performance.getEntriesByType("navigation")
+      .concat(performance.getEntriesByType("resource"));
+
+    entries.forEach(function (entry) {
+      bytes += entry.transferSize || entry.encodedBodySize || 0;
+    });
+
+    const weightLine = document.querySelector("#page-weight");
+
+    if (bytes > 0) {
+      const kilobytes = Math.round(bytes / 1024);
+      weightLine.textContent = "Page weight · " + kilobytes + " KB · built light on purpose: no frameworks, no trackers";
+    } else {
+      weightLine.textContent = "Built light on purpose: no frameworks, no trackers";
+    }
+  }, 500);
+});
