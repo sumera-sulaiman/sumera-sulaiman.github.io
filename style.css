@@ -654,7 +654,6 @@ body.locked {
   pointer-events: none;
 }
 
-/* ---------- Passport landing: real watercolour fields (replaces the old .hills block) ---------- */
 .hills {
   position: absolute;
   left: 0;
@@ -1163,7 +1162,7 @@ body.locked {
   }
 }
 
-/* ---------- Passport polish ---------- */
+/* passport polish */
 .signature {
   font-size: clamp(20px, 5vw, 26px);
   white-space: nowrap;
