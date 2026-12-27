@@ -1178,3 +1178,21 @@ body.locked {
   background: rgba(248, 244, 234, 0.92);
   color: #2F4A3A;
 }
+
+/* skills matrix: paper panel so it reads over the scenery */
+#skills {
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  box-shadow: 0 0 0 28px color-mix(in srgb, var(--paper) 84%, transparent);
+  border-radius: 4px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* matrix labels: lines pass behind the words */
+.matrix .dot {
+  z-index: 2;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  border-radius: 3px;
+  background: var(--paper);
+}
