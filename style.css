@@ -654,12 +654,31 @@ body.locked {
   pointer-events: none;
 }
 
+/* ---------- Passport landing: real watercolour fields (replaces the old .hills block) ---------- */
 .hills {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 38vh;
+  height: 40vh;
+  background: url("images/landing-heath.webp") center bottom / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  filter: brightness(1.12) saturate(0.9);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  animation: hills-breathe 40s ease-in-out infinite alternate;
+}
+
+@keyframes hills-breathe {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
+}
+
+.landing-hint {
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: rgba(248, 244, 234, 0.85);
 }
 
 .book {

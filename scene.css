@@ -1,0 +1,330 @@
+/* ---------- Sky-to-watercolour scene (real images) ---------- */
+:root {
+  --paper: #F6F3EA;
+  --rise: 0;
+}
+
+body.dark {
+  --paper: #0B0F14;
+  --soft: #1C232B;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 52vh;
+  background: var(--paper);
+}
+
+.day-sky,
+.day-land,
+.night-sky,
+.night-shore,
+.scene-bottom {
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ☀ the sky stays with you while you scroll */
+.day-sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
+  transition: opacity 0.8s ease;
+}
+
+.day-sky::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background: url("images/sky-day.webp") center top / cover no-repeat;
+  opacity: 0.85;
+  animation: sky-drift 90s ease-in-out infinite alternate;
+}
+
+@keyframes sky-drift {
+  from { transform: translateX(-2%) scale(1.02); }
+  to   { transform: translateX(2%) scale(1.05); }
+}
+
+/* gulls: real silhouettes that mostly glide, with a slow wing beat now and then */
+.gull {
+  position: absolute;
+  left: 0;
+  fill: #3E4A55;
+  overflow: visible;
+}
+
+.gull path {
+  transform-origin: 30px 11px;
+  animation: wingbeat 7s ease-in-out infinite;
+}
+
+.g1 { top: 12vh; width: 34px; opacity: 0.75; animation: glide 70s linear infinite -20s; }
+.g2 { top: 18vh; width: 22px; opacity: 0.5;  animation: glide 95s linear infinite -55s; }
+.g3 { top: 9vh;  width: 16px; opacity: 0.4;  animation: glide 110s linear infinite -80s; }
+
+.g2 path { animation-duration: 9s; animation-delay: -3s; }
+.g3 path { animation-duration: 11s; animation-delay: -6s; }
+
+@keyframes wingbeat {
+  0%, 62%, 100% { transform: scaleY(1); }
+  68%           { transform: scaleY(0.25); }
+  74%           { transform: scaleY(1.1); }
+  80%           { transform: scaleY(0.3); }
+  86%           { transform: scaleY(1); }
+}
+
+@keyframes glide {
+  0%   { transform: translate(-60px, 0) rotate(2deg); }
+  25%  { transform: translate(25vw, -2vh) rotate(-3deg); }
+  50%  { transform: translate(55vw, 1vh) rotate(2deg); }
+  75%  { transform: translate(80vw, -1vh) rotate(-2deg); }
+  100% { transform: translate(110vw, 1vh) rotate(1deg); }
+}
+
+/* the watercolour landscape rises from below as you scroll down */
+.day-land {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68vh;
+  overflow: hidden;
+  background: url("images/landscape-day.webp") center bottom / cover no-repeat;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  transform: translateY(calc((1 - var(--rise)) * 62%));
+  transition: opacity 0.8s ease;
+  will-change: transform;
+}
+
+.mist {
+  position: absolute;
+  top: 38%;
+  left: -50%;
+  width: 100%;
+  height: 25%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.6), transparent 70%);
+  filter: blur(10px);
+  animation: mist 45s ease-in-out infinite alternate;
+}
+
+@keyframes mist {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+/* 🌙 night sky: real aurora that brightens as you scroll, plus twinkling stars */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  background: url("images/aurora-night.webp") center top / cover no-repeat;
+  opacity: var(--aurora, 0.25);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  transition: opacity 0.6s ease;
+}
+
+.stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.9; }
+}
+
+/* the waves glow up out of the dark (the dark sea melts into the night sky) */
+.night-shore {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62vh;
+  opacity: 0;
+  background: url("images/waves-night.webp") center 40% / cover no-repeat;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 50%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 50%);
+  transform: translateY(calc((1 - var(--rise)) * 70%));
+  transition: opacity 0.8s ease;
+  animation: breathe 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes breathe {
+  0%, 100% { filter: brightness(0.85); }
+  50%      { filter: brightness(1.2); }
+}
+
+/* the closing line, on frosted glass */
+.scene-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52vh;
+}
+
+.scene-line {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: max-content;
+  max-width: 86vw;
+  margin: 0;
+  padding: 14px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(246, 243, 234, 0.55);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 8px 30px rgba(40, 50, 40, 0.12);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 2.4vw, 24px);
+  text-align: center;
+  color: #1E2A22;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.scene-line.seen {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* a slow light that sweeps across the glass */
+.scene-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) -150% 0 / 200% 100% no-repeat;
+  animation: sweep 7s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%, 55% { background-position: -150% 0; }
+  100%    { background-position: 250% 0; }
+}
+
+.scene-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(246, 243, 234, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2B2B2B;
+}
+
+.night-only {
+  display: none;
+}
+
+/* switch scenes with night mode */
+body.dark .day-sky,
+body.dark .day-land {
+  opacity: 0;
+}
+
+body.dark .night-sky,
+body.dark .night-shore {
+  opacity: 1;
+}
+
+body.dark .day-only {
+  display: none;
+}
+
+body.dark .night-only {
+  display: block;
+}
+
+body.dark .scene-line {
+  border-color: rgba(140, 240, 200, 0.35);
+  background: rgba(11, 15, 20, 0.5);
+  box-shadow: 0 0 34px rgba(80, 220, 170, 0.22), inset 0 0 18px rgba(80, 220, 170, 0.08);
+  color: #EAF6F1;
+}
+
+body.dark .scene-line::after {
+  background-image: linear-gradient(105deg, transparent 35%, rgba(140, 240, 200, 0.25) 50%, transparent 65%);
+}
+
+body.dark .scene-caption {
+  background: rgba(11, 15, 20, 0.6);
+  color: rgba(234, 246, 241, 0.8);
+}
+
+/* cards, departure card and footer become soft paper panels over the scenery */
+.card,
+.departure-card {
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+footer {
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* sound button */
+#sound-toggle {
+  margin-left: 12px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+/* phone */
+@media (max-width: 600px) {
+  .scene-line {
+    width: 86vw;
+    padding: 12px 20px;
+    border-radius: 18px;
+  }
+
+  .night-shore {
+    background-position: 30% 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-sky::before,
+  .gull,
+  .gull path,
+  .mist,
+  .night-shore,
+  .stars span,
+  .scene-line::after {
+    animation: none;
+  }
+}
