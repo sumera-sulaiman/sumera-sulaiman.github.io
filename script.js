@@ -365,6 +365,7 @@ document.querySelector("#swedish-meaning").textContent = word[1];
       slide.style.transform = "translateX(" + x + "%) translateZ(" + z + "px) rotateY(" + r + "deg)";
       slide.style.zIndex = String(20 - a);
       slide.style.opacity = a > 2 ? "0" : "1";
+      slide.style.visibility = a > 2 ? "hidden" : "visible";
       slide.style.filter = a === 0 ? "none" : "brightness(" + (1 - a * 0.12) + ") saturate(0.8)";
       slide.style.pointerEvents = a > 2 ? "none" : "auto";
       slide.classList.toggle("current", a === 0);

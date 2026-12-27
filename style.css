@@ -66,6 +66,20 @@ body {
   transition: background 0.4s ease, color 0.4s ease;
 }
 
+/* nothing may make the page wider than the screen
+   (on phones that made the whole page zoom out and slide sideways) */
+html,
+body {
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 header,
 main,
 footer {
@@ -3351,6 +3365,10 @@ button.sticky-tuck {
 
 /* ---------- Spacing and phones ---------- */
 @media (max-width: 900px) {
+  .carousel {
+    overflow-x: clip;
+  }
+
   .topbar {
     flex-wrap: wrap;
     row-gap: 6px;
@@ -3484,8 +3502,44 @@ button.sticky-tuck {
 
   .status-stamp {
     bottom: auto;
-    top: 230px;
-    right: 0;
+    top: 250px;
+    right: auto;
+    left: 6px;
+  }
+
+  /* open sheets are wider than the screen, so they can be panned */
+  .sheet-view {
+    width: 100vw;
+    max-height: 90vh;
+    overflow: auto;
+  }
+
+  .sheet-view img {
+    width: 180%;
+    max-width: none;
+  }
+
+  button.sheet-close {
+    position: sticky;
+    top: 8px;
+    left: calc(100vw - 50px);
+    float: left;
+    margin: 8px 0 -46px calc(100vw - 50px);
+  }
+
+  /* lighter on phones */
+  .slide.current::after {
+    animation: none;
+  }
+
+  button.pass {
+    filter: none;
+    box-shadow: none;
+  }
+
+  .pass-main,
+  .pass-stub {
+    box-shadow: 0 6px 14px rgba(40, 35, 25, 0.14);
   }
 
   .specs-list div {
@@ -3517,6 +3571,10 @@ button.sticky-tuck {
 
   button.dot::after {
     width: 140px;
+  }
+
+  button.dot .long {
+    display: none;
   }
 
   .departure-card {
