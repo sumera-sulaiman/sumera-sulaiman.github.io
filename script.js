@@ -1,33 +1,48 @@
-// What each visitor sees first
+// ==========================================================
+// Sumera's Passport · script.js
+// ==========================================================
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- Who's visiting? Boarding passes ----------
 const greetings = {
-  recruiter: "Welcome! Here are my results first, then a little about me.",
-  phd: "Welcome! My master's thesis comes first, then the projects behind my methods.",
-  nerd: "Hej, fellow nerd! Straight to the data. Every project links to its GitHub repo."
+  recruiter: "Welcome aboard! Results first, then the skills behind them.",
+  phd: "Welcome aboard! My thesis comes first, then the projects behind my methods.",
+  nerd: "Hej, fellow nerd! Straight to the data. Every sheet links to its GitHub repo."
 };
 
-const orders = { recruiter: ["projects","skills","about","thesis"], phd: ["thesis","projects","skills","about"], nerd: ["projects","skills","thesis","about"] };
+const orders = {
+  recruiter: ["projects", "skills", "thesis"],
+  phd: ["thesis", "projects", "skills"],
+  nerd: ["projects", "skills", "thesis"]
+};
 
-const buttons = document.querySelectorAll("#visitor button");
+const passes = document.querySelectorAll("#visitor button[data-visitor]");
 const greeting = document.querySelector("#greeting");
 
-buttons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const visitor = button.dataset.visitor;
+function chooseVisitor(visitor, scroll) {
+  greeting.textContent = greetings[visitor];
 
-    // 1. Show the greeting
-    greeting.textContent = greetings[visitor];
+  passes.forEach(function (pass) {
+    pass.classList.toggle("active", pass.dataset.visitor === visitor);
+    pass.setAttribute("aria-pressed", pass.dataset.visitor === visitor ? "true" : "false");
+  });
 
-    // 2. Highlight the chosen button
-    buttons.forEach(function (b) { b.classList.remove("active"); });
-    button.classList.add("active");
+  orders[visitor].forEach(function (id, index) {
+    document.getElementById(id).style.order = index + 1;
+  });
 
-    // 3. Rearrange the sections
-    orders[visitor].forEach(function (id, index) {
-      document.getElementById(id).style.order = index + 1;
-    });
+  if (scroll) {
+    setTimeout(function () {
+      document.getElementById(orders[visitor][0]).scrollIntoView({ behavior: "smooth" });
+    }, 700);
+  }
+}
 
-    // 4. Scroll to the first section for this visitor
-    document.getElementById(orders[visitor][0]).scrollIntoView({ behavior: "smooth" });
+passes.forEach(function (pass) {
+  pass.setAttribute("aria-pressed", "false");
+  pass.addEventListener("click", function () {
+    chooseVisitor(pass.dataset.visitor, true);
   });
 });
 
@@ -139,13 +154,13 @@ buttons.forEach(function (button) {
   update();
 })();
 
-// ---------- Night mode ----------
+
+// ---------- Night mode switch ----------
 const themeToggle = document.querySelector("#theme-toggle");
 
 function setTheme(dark) {
   document.body.classList.toggle("dark", dark);
-  themeToggle.textContent = dark ? "☀ Day" : "☾ Night";
-  themeToggle.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+  themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
 }
 
 let savedTheme = null;
@@ -229,31 +244,288 @@ const startOfYear = new Date(today.getFullYear(), 0, 0);
 const dayOfYear = Math.floor((today - startOfYear) / 86400000);
 const word = swedishWords[dayOfYear % swedishWords.length];
 
-document.querySelector("#swedish-word").innerHTML = "<em>" + word[0] + "</em>, " + word[1]; 
+document.querySelector("#swedish-word").textContent = word[0];
+document.querySelector("#swedish-meaning").textContent = word[1];
 
-// ---------- Page-weight footer ----------
-window.addEventListener("load", function () {
-  setTimeout(function () {
-    let bytes = 0;
-    const entries = performance.getEntriesByType("navigation")
-      .concat(performance.getEntriesByType("resource"));
+// the sticky note flips, and can be tucked away
+(function () {
+  const sticky = document.querySelector("#sticky");
+  const card = document.querySelector("#sticky-card");
+  const tuck = document.querySelector("#sticky-tuck");
 
+  card.addEventListener("click", function () {
+    card.classList.toggle("flipped");
+  });
+
+  function setTucked(tucked) {
+    sticky.classList.toggle("tucked", tucked);
+    tuck.setAttribute("aria-expanded", tucked ? "false" : "true");
+    tuck.setAttribute("aria-label", tucked ? "Show the Swedish word of the day" : "Tuck the note away");
+  }
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem("sticky");
+  } catch (error) {}
+
+  // on phones the note starts tucked, so it never covers the page
+  setTucked(saved ? saved === "tucked" : window.innerWidth < 600);
+
+  tuck.addEventListener("click", function () {
+    const tucked = !sticky.classList.contains("tucked");
+    setTucked(tucked);
+    try {
+      localStorage.setItem("sticky", tucked ? "tucked" : "open");
+    } catch (error) {}
+  });
+})();
+
+// ---------- Envelopes: the welcome letter and the departure card ----------
+(function () {
+  const envelopes = document.querySelectorAll("[data-envelope]");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    envelopes.forEach(function (env) { env.classList.add("opened"); });
+    return;
+  }
+
+  const visible = new Set();
+
+  function open(env) {
+    if (!env.classList.contains("sealed")) return;
+    env.classList.remove("sealed");
+    env.classList.add("opening");
+    setTimeout(function () {
+      env.classList.remove("opening");
+      env.classList.add("opened");
+    }, 1800);
+  }
+
+  function openVisible() {
+    if (document.body.classList.contains("locked")) return;
+    visible.forEach(function (env) {
+      setTimeout(function () { open(env); }, 350);
+    });
+  }
+
+  const watcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.name.startsWith(location.origin)) {
-        bytes += entry.encodedBodySize || entry.transferSize || 0;
+      if (entry.isIntersecting) {
+        visible.add(entry.target);
+      } else {
+        visible.delete(entry.target);
       }
     });
+    openVisible();
+  }, { threshold: 0.35 });
 
-    const weightLine = document.querySelector("#page-weight");
+  envelopes.forEach(function (env) {
+    env.classList.add("sealed");
+    watcher.observe(env);
+    env.querySelector(".env-open").addEventListener("click", function () { open(env); });
+    env.querySelector(".env-front").addEventListener("click", function () { open(env); });
+  });
 
-    if (bytes > 0) {
-      const kilobytes = Math.round(bytes / 1024);
-      weightLine.textContent = "Code weight · " + kilobytes + " KB · built light on purpose: no frameworks, no trackers";
-    } else {
-      weightLine.textContent = "Built light on purpose: no frameworks, no trackers";
+  // the welcome letter waits until the passport has let the visitor in
+  new MutationObserver(openVisible).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+
+// ---------- Projects: sheets from the assembly manual ----------
+(function () {
+  const carousel = document.querySelector("#carousel");
+  const stage = document.querySelector("#stage");
+  const slides = Array.from(stage.querySelectorAll(".slide"));
+  const specs = Array.from(document.querySelectorAll(".spec"));
+  const pips = document.querySelector("#pips");
+  const frameNote = document.querySelector("#guide-frame");
+  const sheetNote = document.querySelector("#guide-sheet");
+  const viewer = document.querySelector("#sheet-view");
+  const viewerImg = document.querySelector("#sheet-view-img");
+  let current = 0;
+
+  slides.forEach(function (slide, i) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(i + 1).padStart(2, "0");
+    b.setAttribute("aria-label", "Sheet " + (i + 1) + ": " + specs[i].querySelector("h3").textContent);
+    b.addEventListener("click", function () { go(i); });
+    li.appendChild(b);
+    pips.appendChild(li);
+  });
+  const pipButtons = pips.querySelectorAll("button");
+
+  function layout() {
+    const narrow = window.innerWidth < 600;
+    slides.forEach(function (slide, i) {
+      const d = i - current;
+      const a = Math.abs(d);
+      const x = d * (narrow ? 70 : 46);
+      const z = -a * (narrow ? 140 : 200);
+      const r = Math.max(-50, Math.min(50, -d * 38));
+      slide.style.transform = "translateX(" + x + "%) translateZ(" + z + "px) rotateY(" + r + "deg)";
+      slide.style.zIndex = String(20 - a);
+      slide.style.opacity = a > 2 ? "0" : "1";
+      slide.style.filter = a === 0 ? "none" : "brightness(" + (1 - a * 0.12) + ") saturate(0.8)";
+      slide.style.pointerEvents = a > 2 ? "none" : "auto";
+      slide.classList.toggle("current", a === 0);
+      slide.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+    });
+
+    specs.forEach(function (spec, i) {
+      spec.classList.toggle("current", i === current);
+    });
+
+    pipButtons.forEach(function (b, i) {
+      b.setAttribute("aria-current", i === current ? "true" : "false");
+    });
+
+    const spec = specs[current];
+    carousel.style.setProperty("--sdg", spec.style.getPropertyValue("--sdg"));
+    const sdg = spec.querySelector(".kicker").textContent.match(/SDG \d+/);
+    frameNote.textContent = "Frame " + String(current + 1).padStart(2, "0") + (sdg ? " · " + sdg[0] : "");
+    sheetNote.textContent = "Sheet " + slides[current].dataset.sheet + " / 15";
+  }
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    layout();
+  }
+
+  document.querySelector("#c-prev").addEventListener("click", function () { go(current - 1); });
+  document.querySelector("#c-next").addEventListener("click", function () { go(current + 1); });
+
+  carousel.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") { go(current - 1); event.preventDefault(); }
+    if (event.key === "ArrowRight") { go(current + 1); event.preventDefault(); }
+  });
+
+  // drag or swipe
+  let startX = null;
+  let moved = false;
+
+  stage.addEventListener("pointerdown", function (event) {
+    startX = event.clientX;
+    moved = false;
+    stage.classList.add("dragging");
+  });
+
+  window.addEventListener("pointerup", function (event) {
+    if (startX === null) return;
+    const dx = event.clientX - startX;
+    stage.classList.remove("dragging");
+    startX = null;
+    if (Math.abs(dx) > 50) {
+      moved = true;
+      go(current + (dx < 0 ? 1 : -1));
     }
-  }, 500);
+  });
+
+  // click a side sheet to bring it forward, click the front sheet to open it
+  slides.forEach(function (slide, i) {
+    slide.addEventListener("click", function () {
+      if (moved) return;
+      if (i !== current) {
+        go(i);
+      } else if (viewer && viewer.showModal) {
+        const img = slide.querySelector("img");
+        viewerImg.src = img.src;
+        viewerImg.alt = img.alt;
+        viewer.showModal();
+      }
+    });
+  });
+
+  document.querySelector("#sheet-close").addEventListener("click", function () { viewer.close(); });
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) viewer.close();
+  });
+
+  window.addEventListener("resize", layout);
+  layout();
+})();
+
+// ---------- Thesis: the cover opens ----------
+(function () {
+  const cover = document.querySelector("#tbook-cover");
+  cover.addEventListener("click", function () {
+    const open = !cover.classList.contains("open");
+    cover.classList.toggle("open", open);
+    document.querySelector("#tbook").classList.toggle("is-open", open);
+    cover.setAttribute("aria-expanded", open ? "true" : "false");
+    cover.setAttribute("aria-label", open ? "Close the thesis" : "Open the thesis");
+  });
+})();
+
+// ---------- Contact: copy the email address ----------
+(function () {
+  const copy = document.querySelector("#copy-email");
+  copy.addEventListener("click", function () {
+    const text = copy.dataset.copy;
+    function done() {
+      copy.classList.remove("copied");
+      void copy.offsetWidth;
+      copy.classList.add("copied");
+      setTimeout(function () { copy.classList.remove("copied"); }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        window.location.href = "mailto:" + text;
+      });
+    } else {
+      window.location.href = "mailto:" + text;
+    }
+  });
+})();
+
+// ---------- Ending: "tack för besöket" writes itself ----------
+(function () {
+  const tack = document.querySelector("#tack");
+  if (!("IntersectionObserver" in window)) {
+    tack.classList.add("written");
+    return;
+  }
+  // the hidden text can't be watched itself, so watch the line under it
+  new IntersectionObserver(function (entries, observer) {
+    if (entries[0].isIntersecting) {
+      tack.classList.add("written");
+      observer.disconnect();
+    }
+  }, { threshold: 1 }).observe(document.querySelector(".tack-meaning"));
+})();
+
+// ---------- This visit's footprint ----------
+// An estimate with the Sustainable Web Design Model v4:
+// data transferred × about 0.30 kWh per GB × 494 g CO2e per kWh (global grid average).
+function updateFootprint() {
+  let bytes = 0;
+  const entries = performance.getEntriesByType("navigation")
+    .concat(performance.getEntriesByType("resource"));
+
+  entries.forEach(function (entry) {
+    bytes += entry.transferSize || entry.encodedBodySize || 0;
+  });
+
+  const line = document.querySelector("#footprint");
+  if (bytes > 0) {
+    const kilobytes = Math.round(bytes / 1024);
+    const grams = (bytes / 1e9) * 0.30 * 494;
+    line.textContent = "About " + grams.toFixed(2) + " g CO₂e for " + kilobytes + " KB so far · estimated with the Sustainable Web Design Model";
+  } else {
+    line.textContent = "Kept light on purpose: small images, no frameworks";
+  }
+}
+
+window.addEventListener("load", function () {
+  setTimeout(updateFootprint, 800);
 });
+
+// update again when the visitor reaches the end, after the sheets have loaded
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) updateFootprint();
+  }).observe(document.querySelector(".product-label"));
+})();
 
 // ---------- Passport landing ----------
 const landing = document.querySelector("#landing");
@@ -308,10 +580,7 @@ scanButton.addEventListener("click", function () {
     document.body.classList.remove("locked");
 
     if (chosenPurpose) {
-      const visitorButton = document.querySelector('#visitor button[data-visitor="' + chosenPurpose + '"]');
-      if (visitorButton) {
-        visitorButton.click();
-      }
+      chooseVisitor(chosenPurpose, false);
     }
   }, 4700);
 });

@@ -201,7 +201,6 @@ function setSound(on) {
     audio.ctx.resume();
     audio.master.gain.setTargetAtTime(on ? 0.3 : 0, audio.ctx.currentTime, 1.2);
   }
-  soundButton.textContent = on ? "♪ Sound: on" : "♪ Sound: off";
   soundButton.setAttribute("aria-pressed", on ? "true" : "false");
 }
 

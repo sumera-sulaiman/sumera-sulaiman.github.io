@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sumera Sulaiman S, sustainability reporting, ESG data, environmental compliance and LCA. A portfolio built like a Digital Product Passport.">
   <title>Sumera Sulaiman S · Sustainability Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=IBM+Plex+Mono&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cutive+Mono&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="scene.css">
 </head>
 <body>
         <div id="landing">
@@ -125,215 +128,545 @@
   </div>
   <p class="loop-toast" id="loop-toast" role="status"></p>
 
-  <!-- 1. Top bar -->
-  <header>
-    <p class="logo">S. Sulaiman</p>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-              <button id="theme-toggle" aria-label="Switch to night mode">☾ Night</button>
-                      <button id="sound-toggle" aria-pressed="false">♪ Sound: off</button>
+  <!-- Swedish word of the day: a sticky note on the side -->
+  <aside class="sticky" id="sticky" aria-label="Swedish word of the day">
+    <button type="button" class="sticky-card" id="sticky-card" aria-label="Flip the note to see what the Swedish word means">
+      <span class="sticky-face sticky-front">
+        <small>Swedish word of the day</small>
+        <b id="swedish-word">fika</b>
+        <span class="sticky-hint">tap to flip ↻</span>
+      </span>
+      <span class="sticky-face sticky-back">
+        <small>it means</small>
+        <b id="swedish-meaning">a coffee break, but better</b>
+        <span class="sticky-hint">tap to flip back ↺</span>
+      </span>
+    </button>
+    <button type="button" class="sticky-tuck" id="sticky-tuck" aria-label="Tuck the note away" aria-expanded="true">
+      <span aria-hidden="true">sv</span>
+    </button>
+  </aside>
+
+  <!-- 1. Top bar: seal, tabs and switches -->
+  <header class="topbar">
+    <a class="brand" href="#welcome" aria-label="Sumera's Passport, back to the welcome letter">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="seal-ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+        <circle class="seal-edge" cx="50" cy="50" r="47"/>
+        <circle class="seal-inner" cx="50" cy="50" r="27"/>
+        <g class="seal-spin">
+          <text class="seal-ring-text" textLength="228" lengthAdjust="spacing"><textPath href="#seal-ring">DIGITAL PRODUCT PASSPORT · SUS-2026 ·</textPath></text>
+        </g>
+        <text class="seal-mono" x="50" y="60" text-anchor="middle">SS</text>
+      </svg>
+      <span class="wordmark">
+        <span class="wm-script">Sumera's</span>
+        <span class="wm-caps">Passport</span>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#welcome">Welcome</a>
+      <a class="tab" href="#projects">Projects</a>
+      <a class="tab" href="#skills">Skills</a>
+      <a class="tab" href="#contact">Contact</a>
     </nav>
+
+    <div class="switches">
+      <button type="button" id="theme-toggle" class="switch" aria-pressed="false" aria-label="Night mode">
+        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        <span class="switch-text">Night</span>
+      </button>
+      <button type="button" id="sound-toggle" class="switch" aria-pressed="false" aria-label="Sound">
+        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        <span class="switch-text">Sound</span>
+      </button>
+    </div>
   </header>
 
   <main>
 
-    <!-- 2. Hero: the product passport label -->
-    <section id="hero">
-      <p class="label">Digital Product Passport · Model <span style="white-space: nowrap">SUS-2026</span>
-      <h1>Sumera Sulaiman S</h1>
-      <p>Environmental compliance and sustainability reporting.</p>
-            <a class="download" href="Sumera_Sulaiman_Assembly_Manual.pdf" download>Download the assembly manual ↓</a>
-          </section>
+    <!-- 2. Welcome letter, out of an envelope -->
+    <section id="welcome">
+      <div class="envelope" data-envelope>
+        <div class="env-back" aria-hidden="true"></div>
 
-    <!-- 3. Who's visiting? -->
-    <section id="visitor">
-      <h2>Who's visiting?</h2>
-      <button data-visitor="recruiter">Recruiter</button>
-      <button data-visitor="phd">PhD supervisor</button>
-      <button data-visitor="nerd">Fellow nerd</button>
-      <p id="greeting" class="greeting"></p>
-    </section>
+        <article class="letter paper">
+          <div class="letter-text">
+            <p class="kicker">Digital Product Passport · Model <span class="nowrap">SUS-2026</span></p>
+            <p class="script hello">Hej, välkommen!</p>
+            <h1>Sumera Sulaiman S</h1>
+            <p class="lead">Environmental compliance and sustainability reporting.</p>
 
-    <!-- 4. Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
+            <p>I'm a civil engineer turned environmental scientist. An environmental engineering course in my bachelor's at BITS Pilani Dubai made me want to explore the field, and my MSc in Science for Sustainable Development at Linköping University took me there.</p>
+            <p>At Bosch Thermoteknik I worked in HSE and then wrote my master's thesis on circular design. Since graduating I've been building small projects on emissions, climate risk, reporting and carbon footprints, one question at a time.</p>
 
-        <article class="card" style="--sdg: #3F7E44">
-          <p class="label">01 · SDG 13</p>
-          <h3>Sweden's EU ETS emissions by sector</h3>
-          <p>Emissions fell 19.7% from 2013 to 2025, but steel rose 45%.</p>
-          <p class="tools">Python · Power BI</p>
-          <a href="https://github.com/sumera-sulaiman/sweden-eu-ets-emissions">View on GitHub →</a>
-        </article>
+            <dl class="specs-list">
+              <div><dt>Roles</dt><dd>Sustainability reporting, ESG data, environmental compliance, LCA</dd></div>
+              <div><dt>Where</dt><dd>Sweden and Europe, the Middle East, Singapore</dd></div>
+              <div><dt>Also open to</dt><dd>A PhD in a related field</dd></div>
+            </dl>
 
-        <article class="card" style="--sdg: #FD6925">
-          <p class="label">02 · SDG 9</p>
-          <h3>Is SSAB on track for its target?</h3>
-          <p>2025 emissions sit 22.5% above a straight-line path to its SBTi target.</p>
-          <p class="tools">Excel · SBTi</p>
-          <a href="https://github.com/sumera-sulaiman/ssab-sbti-target-pathway">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #3F7E44">
-          <p class="label">03 · SDG 13</p>
-          <h3>Axfood Scope 1–3 inventory</h3>
-          <p>Scope 3 makes up 99.8% of the food retailer's emissions, and food alone 78%.</p>
-          <p class="tools">Excel · GHG Protocol</p>
-          <a href="https://github.com/sumera-sulaiman/axfood-scope1-3-inventory">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #BF8B2E">
-          <p class="label">04 · SDG 12</p>
-          <h3>H&amp;M double materiality assessment</h3>
-          <p>My scores matched H&amp;M's own assessment on 7 of 10 ESRS topics.</p>
-          <p class="tools">Excel · CSRD / ESRS</p>
-          <a href="https://github.com/sumera-sulaiman/hm-double-materiality">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #FD9D24">
-          <p class="label">05 · SDG 11</p>
-          <h3>Norrköping cloudburst flood risk</h3>
-          <p>65% of 166 schools and care facilities get 10 cm or more of water in the cloudburst model.</p>
-          <p class="tools">QGIS</p>
-          <a href="https://github.com/sumera-sulaiman/norrkoping-cloudburst-flood-risk">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #BF8B2E">
-          <p class="label">06 · SDG 12</p>
-          <h3>Carbon footprint of a steel flask</h3>
-          <p>One 1-litre flask comes to about 2.1&nbsp;kg CO₂e from cradle to gate.</p>
-          <p class="tools">openLCA · ISO 14067</p>
-          <a href="https://github.com/sumera-sulaiman/steel-flask-carbon-footprint">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #BF8B2E">
-          <p class="label">07 · SDG 12</p>
-          <h3>Waste reporting: Electrolux vs Husqvarna</h3>
-          <p>Not recycled: 2.5% of Electrolux's waste versus 29% of Husqvarna's.</p>
-          <p class="tools">Excel · GRI 306 · ESRS E5</p>
-          <a href="https://github.com/sumera-sulaiman/waste-reporting-gri306-esrs-e5">View on GitHub →</a>
-        </article>
-
-        <article class="card" style="--sdg: #BF8B2E">
-          <p class="label">08 · SDG 12</p>
-          <h3>EU packaging waste dashboard</h3>
-          <p>EU packaging recycling reached 67.4% in 2023, and Sweden rose from 59.6% to 68.5%.</p>
-          <p class="tools">Excel · Eurostat</p>
-          <a href="https://github.com/sumera-sulaiman/eu-packaging-waste-dashboard">View on GitHub →</a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 4b. Thesis -->
-    <section id="thesis">
-      <p class="label">Master's thesis · Grade A</p>
-      <h2>Architectural constraints and enablers of component-level circular design</h2>
-      <p>A case study of a Bosch liquid water-propane heat pump, carried out with Bosch Thermoteknik in Tranås.</p>
-      <a href="https://github.com/sumera-sulaiman/sumera-sulaiman">Read the public version on GitHub →</a>
-       </section>
-
-      <section id="skills">
-      <p class="label">Skills materiality matrix</p>
-      <h2>What I bring</h2>
-      <p class="matrix-note">Like a double materiality assessment: how much the roles I'm aiming for ask for each skill, against how much experience I have with it. The scores are my own view, with the same threshold of 3 out of 5 I used for H&amp;M.</p>
-
-            <div class="matrix">
-        <span class="threshold-x"></span>
-        <span class="threshold-y"></span>
-        <span class="quadrant">CORE SKILLS</span>
-
-        <button class="dot flip" style="--x:5; --y:5">Excel</button>
-        <button class="dot framework flip" style="--x:5; --y:4.2">GHG Protocol</button>
-        <button class="dot framework flip" style="--x:4.85; --y:3.8">CSRD / ESRS</button>
-        <button class="dot framework flip" style="--x:4; --y:4">ISO 14001</button>
-        <button class="dot framework" style="--x:4; --y:3.5">LCA (ISO 14040/44)</button>
-        <button class="dot framework" style="--x:4; --y:3">GRI</button>
-        <button class="dot" style="--x:4; --y:2.5">Power BI</button>
-        <button class="dot framework" style="--x:3; --y:3.3">Circular design</button>
-        <button class="dot framework" style="--x:3; --y:3">ISO 14067</button>
-        <button class="dot framework flip" style="--x:3; --y:2.75">SBTi</button>
-        <button class="dot" style="--x:3; --y:2.5">Python</button>
-        <button class="dot flip" style="--x:2.5; --y:3">openLCA</button>
-        <button class="dot framework" style="--x:3.5; --y:1.15">EU Taxonomy</button>
-        <button class="dot" style="--x:2; --y:5">QGIS</button>
-
-        <p class="axis axis-x">Demand in roles I'm aiming for →</p>
-        <p class="axis axis-y">My experience →</p>
-      </div>
-
-      <p class="legend">● Tool &nbsp;&nbsp; ○ Framework</p>
-    </section>
-
-    <!-- 5. About -->
-    <section id="about">
-      <h2>About</h2>
-      <p>I'm a civil engineer turned environmental scientist. An environmental engineering course in my bachelor's at BITS Pilani Dubai made me want to explore the field, and my MSc in Science for Sustainable Development at Linköping University took me there.</p>
-      <p>At Bosch Thermoteknik I worked in HSE and then wrote my master's thesis on circular design. Since graduating I've been building small projects on emissions, climate risk, reporting and carbon footprints, one question at a time.</p>
-    </section>
-
-    <section id="departure">
-      <p class="label">Departure card · before you go</p>
-      <h2>How was your <em>journey?</em></h2>
-
-      <form class="departure-card" id="departure-form" action="https://formspree.io/f/mjyrjpyv" method="POST">
-        <fieldset class="rating">
-          <legend>Rate your visit</legend>
-          <div class="rating-options">
-            <label><input type="radio" name="rating" value="1"><span>1</span></label>
-            <label><input type="radio" name="rating" value="2"><span>2</span></label>
-            <label><input type="radio" name="rating" value="3"><span>3</span></label>
-            <label><input type="radio" name="rating" value="4"><span>4</span></label>
-            <label><input type="radio" name="rating" value="5"><span>5</span></label>
+            <a class="manual" href="Sumera_Sulaiman_Assembly_Manual.pdf" download>
+              <span class="manual-book" aria-hidden="true"><span>Assembly<br>manual</span></span>
+              <span class="manual-text"><b>Download the assembly manual ↓</b><small>PDF · 15 sheets · 9.5 MB</small></span>
+            </a>
           </div>
-          <p class="rating-ends"><span>Bumpy ride</span><span>First class</span></p>
-        </fieldset>
 
-        <label class="field">One skill I should build next
-          <input type="text" name="skill" maxlength="200">
-        </label>
+          <div class="letter-side">
+            <figure class="polaroid">
+              <span class="clip" aria-hidden="true"></span>
+              <img src="images/passport-photo.jpg" alt="Sumera Sulaiman S" width="400" height="500">
+              <figcaption class="script">fuelled by coffee ☕</figcaption>
+            </figure>
 
-        <label class="field">Your advice on today's job market
-          <textarea name="advice" rows="4" maxlength="1500"></textarea>
-        </label>
+            <p class="status-stamp" aria-label="Status: available now">
+              <span>Status</span>
+              <b>Available now</b>
+              <span>Linköping · 2026</span>
+            </p>
 
-        <div class="field-row">
-          <label class="field">Name (optional)
-            <input type="text" name="name" maxlength="100">
-          </label>
-          <label class="field">Email, only if you'd like a reply
-            <input type="email" name="email" maxlength="150">
-          </label>
+            <div class="origin">
+              <p class="kicker">Material origin</p>
+              <svg class="origin-map" viewBox="0 0 300 120" aria-hidden="true">
+                <path class="origin-route" d="M40 92 C 80 40, 120 40, 150 70 S 230 30, 262 22"/>
+                <circle class="origin-pin" cx="40" cy="92" r="6"/>
+                <circle class="origin-pin" cx="150" cy="70" r="6"/>
+                <circle class="origin-pin now" cx="262" cy="22" r="7"/>
+              </svg>
+              <ol class="origin-stops">
+                <li><b>Chennai</b><small>where I grew up</small></li>
+                <li><b>Dubai</b><small>BE Civil Engineering</small></li>
+                <li><b>Linköping</b><small>MSc and Bosch</small></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="care-label" aria-label="Care instructions">
+            <span class="care-string" aria-hidden="true"></span>
+            <div class="care-tag">
+              <p class="care-title">Care instructions</p>
+              <svg class="care-icons" viewBox="0 0 120 20" aria-hidden="true">
+                <path d="M4 6 h20 l-3 11 h-14 z M9 10 q3 -2 6 0 q3 2 6 0"/>
+                <path d="M40 17 l9 -13 l9 13 z"/>
+                <path d="M74 15 h18 l-2 -7 h-10 q-4 0 -6 7 z M80 11 h1"/>
+                <circle cx="108" cy="10" r="7"/>
+              </svg>
+              <ul>
+                <li>Calm under pressure</li>
+                <li>Listens before solving</li>
+                <li>Runs on coffee</li>
+                <li>New perfume, every season</li>
+                <li>Turns setbacks into next steps</li>
+              </ul>
+              <p class="care-fibre">100% curiosity</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="env-front" aria-hidden="true">
+          <span class="env-to script">To: you, the visitor</span>
+          <span class="env-from">From: Sumera · Linköping, Sweden</span>
+          <span class="env-postage"><span>Sverige</span><b>SUS</b><span>2026</span></span>
+        </div>
+        <div class="env-flap" aria-hidden="true"><span class="wax">SS</span></div>
+        <button type="button" class="env-open" aria-label="Open the envelope">Open ↗</button>
+      </div>
+    </section>
+
+    <!-- 3. Who's visiting? Boarding passes -->
+    <section id="visitor">
+      <div class="section-head">
+        <p class="kicker">Check-in</p>
+        <h2>Who's visiting?</h2>
+        <p class="sub">Pick your boarding pass and I'll reorder the page for your route.</p>
+      </div>
+
+      <div class="passes">
+        <button type="button" class="pass" data-visitor="recruiter" style="--pass: #3F7E44">
+          <span class="pass-main">
+            <span class="pass-top"><span>Boarding pass</span><span>SUS-2026</span></span>
+            <span class="pass-route"><b>YOU</b><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6 h30 M26 2 l6 4 l-6 4"/></svg><b>RES</b></span>
+            <span class="pass-name">Recruiter</span>
+            <span class="pass-grid">
+              <span><small>Gate</small>Projects</span>
+              <span><small>Seat</small>1A</span>
+              <span><small>Boarding</small>Now</span>
+            </span>
+          </span>
+          <span class="pass-stub">
+            <small>Your route</small>
+            <span>Projects → Skills → Thesis</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </span>
+          <span class="pass-stamp" aria-hidden="true">Boarded ✓</span>
+        </button>
+
+        <button type="button" class="pass" data-visitor="phd" style="--pass: #26476B">
+          <span class="pass-main">
+            <span class="pass-top"><span>Boarding pass</span><span>SUS-2026</span></span>
+            <span class="pass-route"><b>YOU</b><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6 h30 M26 2 l6 4 l-6 4"/></svg><b>THS</b></span>
+            <span class="pass-name">PhD supervisor</span>
+            <span class="pass-grid">
+              <span><small>Gate</small>Thesis</span>
+              <span><small>Seat</small>2B</span>
+              <span><small>Boarding</small>Now</span>
+            </span>
+          </span>
+          <span class="pass-stub">
+            <small>Your route</small>
+            <span>Thesis → Projects → Skills</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </span>
+          <span class="pass-stamp" aria-hidden="true">Boarded ✓</span>
+        </button>
+
+        <button type="button" class="pass" data-visitor="nerd" style="--pass: #BF8B2E">
+          <span class="pass-main">
+            <span class="pass-top"><span>Boarding pass</span><span>SUS-2026</span></span>
+            <span class="pass-route"><b>YOU</b><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6 h30 M26 2 l6 4 l-6 4"/></svg><b>DAT</b></span>
+            <span class="pass-name">Fellow nerd</span>
+            <span class="pass-grid">
+              <span><small>Gate</small>Data</span>
+              <span><small>Seat</small>3C</span>
+              <span><small>Boarding</small>Now</span>
+            </span>
+          </span>
+          <span class="pass-stub">
+            <small>Your route</small>
+            <span>Projects → Skills → Thesis</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </span>
+          <span class="pass-stamp" aria-hidden="true">Boarded ✓</span>
+        </button>
+      </div>
+
+      <p id="greeting" class="greeting" aria-live="polite"></p>
+    </section>
+
+    <!-- 4. Projects: sheets from the assembly manual -->
+    <section id="projects">
+      <div class="section-head">
+        <p class="kicker">Production line · 8 projects</p>
+        <h2>What I've made</h2>
+        <p class="sub">Every project is a sheet from my assembly manual. Drag, swipe or use the arrows, and click the sheet in front to open it.</p>
+      </div>
+
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Project sheets">
+        <div class="guides" aria-hidden="true">
+          <span class="g-line gx1"></span><span class="g-line gx2"></span>
+          <span class="g-line gy1"></span><span class="g-line gy2"></span>
+          <span class="g-note n1" id="guide-frame">Frame 01 · SDG 13</span>
+          <span class="g-note n2">Shot on paper · scale 1:1</span>
+          <span class="g-note n3" id="guide-sheet">Sheet 05 / 15</span>
+          <span class="g-note n4">Assembly manual · SUS-2026</span>
         </div>
 
-        <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="stage" id="stage">
+          <figure class="slide" data-sheet="05"><img src="images/sheets/sheet-05.webp" alt="Sheet 05 of my assembly manual, Measure the emissions" width="1100" height="778" draggable="false"></figure>
+          <figure class="slide" data-sheet="06"><img src="images/sheets/sheet-06.webp" alt="Sheet 06, Set a target" width="1100" height="778" draggable="false"></figure>
+          <figure class="slide" data-sheet="07"><img src="images/sheets/sheet-07.webp" alt="Sheet 07, Count the whole value chain" width="1100" height="778" loading="lazy" draggable="false"></figure>
+          <figure class="slide" data-sheet="08"><img src="images/sheets/sheet-08.webp" alt="Sheet 08, Find what matters" width="1100" height="778" loading="lazy" draggable="false"></figure>
+          <figure class="slide" data-sheet="09"><img src="images/sheets/sheet-09.webp" alt="Sheet 09, Map the physical risk" width="1100" height="778" loading="lazy" draggable="false"></figure>
+          <figure class="slide" data-sheet="10"><img src="images/sheets/sheet-10.webp" alt="Sheet 10, Footprint a product" width="1100" height="778" loading="lazy" draggable="false"></figure>
+          <figure class="slide" data-sheet="11"><img src="images/sheets/sheet-11.webp" alt="Sheet 11, Handle the waste" width="1100" height="778" loading="lazy" draggable="false"></figure>
+        </div>
 
-        <button type="submit">Stamp &amp; send ↗</button>
-        <p class="form-status" id="form-status" aria-live="polite"></p>
-        <span class="received">Received ✓<small>Tack!</small></span>
-      </form>
+        <div class="carousel-ui">
+          <button type="button" class="c-nav" id="c-prev" aria-label="Previous sheet">←</button>
+          <ol class="pips" id="pips" aria-label="Choose a sheet"></ol>
+          <button type="button" class="c-nav" id="c-next" aria-label="Next sheet">→</button>
+        </div>
+
+        <div class="spec-cards">
+          <article class="spec" style="--sdg: #3F7E44">
+            <p class="kicker">01 · SDG 13 · Climate action</p>
+            <h3>Sweden's EU ETS emissions by sector</h3>
+            <p>Emissions fell 19.7% from 2013 to 2025, but steel rose 45%.</p>
+            <p class="tools">Python · Power BI</p>
+            <a href="https://github.com/sumera-sulaiman/sweden-eu-ets-emissions">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #FD6925">
+            <p class="kicker">02 · SDG 9 · Industry and innovation</p>
+            <h3>Is SSAB on track for its target?</h3>
+            <p>2025 emissions sit 22.5% above a straight-line path to its SBTi target.</p>
+            <p class="tools">Excel · SBTi</p>
+            <a href="https://github.com/sumera-sulaiman/ssab-sbti-target-pathway">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #3F7E44">
+            <p class="kicker">03 · SDG 13 · Climate action</p>
+            <h3>Axfood Scope 1–3 inventory</h3>
+            <p>Scope 3 makes up 99.8% of the food retailer's emissions, and food alone 78%.</p>
+            <p class="tools">Excel · GHG Protocol</p>
+            <a href="https://github.com/sumera-sulaiman/axfood-scope1-3-inventory">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #BF8B2E">
+            <p class="kicker">04 · SDG 12 · Responsible consumption</p>
+            <h3>H&amp;M double materiality assessment</h3>
+            <p>My scores matched H&amp;M's own assessment on 7 of 10 ESRS topics.</p>
+            <p class="tools">Excel · CSRD / ESRS</p>
+            <a href="https://github.com/sumera-sulaiman/hm-double-materiality">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #FD9D24">
+            <p class="kicker">05 · SDG 11 · Sustainable cities</p>
+            <h3>Norrköping cloudburst flood risk</h3>
+            <p>65% of 166 schools and care facilities get 10 cm or more of water in the cloudburst model.</p>
+            <p class="tools">QGIS</p>
+            <a href="https://github.com/sumera-sulaiman/norrkoping-cloudburst-flood-risk">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #BF8B2E">
+            <p class="kicker">06 · SDG 12 · Responsible consumption</p>
+            <h3>Carbon footprint of a steel flask</h3>
+            <p>One 1-litre flask comes to about 2.1&nbsp;kg CO₂e from cradle to gate.</p>
+            <p class="tools">openLCA · ISO 14067</p>
+            <a href="https://github.com/sumera-sulaiman/steel-flask-carbon-footprint">View on GitHub →</a>
+          </article>
+          <article class="spec" style="--sdg: #BF8B2E">
+            <p class="kicker">07 + 08 · SDG 12 · Responsible consumption</p>
+            <h3>Waste reporting and the EU packaging dashboard</h3>
+            <p>Not recycled: 2.5% of Electrolux's waste versus 29% of Husqvarna's. EU packaging recycling reached 67.4% in 2023, and Sweden rose from 59.6% to 68.5%.</p>
+            <p class="tools">Excel · GRI 306 · ESRS E5 · Eurostat</p>
+            <a href="https://github.com/sumera-sulaiman/waste-reporting-gri306-esrs-e5">Waste reporting on GitHub →</a>
+            <a href="https://github.com/sumera-sulaiman/eu-packaging-waste-dashboard">Packaging dashboard on GitHub →</a>
+          </article>
+        </div>
+      </div>
+
+      <dialog class="sheet-view" id="sheet-view">
+        <button type="button" class="sheet-close" id="sheet-close" aria-label="Close the sheet">×</button>
+        <img id="sheet-view-img" src="" alt="">
+      </dialog>
     </section>
 
-    <!-- 6. Contact -->
+    <!-- 4b. Thesis: a bound book that opens -->
+    <section id="thesis">
+      <div class="section-head">
+        <p class="kicker">Master's thesis · Linköping University · 2026</p>
+        <h2>The anchor piece</h2>
+        <p class="sub">Click the cover to open it.</p>
+      </div>
+
+      <div class="tbook" id="tbook">
+        <div class="tbook-page">
+          <p class="kicker">Research question</p>
+          <p class="tbook-q">How does product architecture constrain and enable circular design in a heat pump?</p>
+          <p class="kicker">What I did</p>
+          <ul>
+            <li>Reconstructed the disassembly path</li>
+            <li>Scored seven parts with EN 45553</li>
+            <li>Mapped part links with a design structure matrix</li>
+            <li>Ranked design fixes with QFDE</li>
+          </ul>
+          <p class="kicker">What I found</p>
+          <p class="tbook-find">Some barriers are fixed by safety rules, others are design choices that can change.</p>
+          <a class="tbook-link" href="https://github.com/sumera-sulaiman/sumera-sulaiman">Read the public version on GitHub →</a>
+          <p class="tbook-fine">Public version · carried out with Bosch Thermoteknik in Tranås</p>
+        </div>
+
+        <button type="button" class="tbook-cover" id="tbook-cover" aria-expanded="false" aria-label="Open the thesis">
+          <span class="tbook-front">
+            <span class="tbook-spine" aria-hidden="true"></span>
+            <span class="tbook-foil">
+              <small>Master's thesis</small>
+              <b>Architectural constraints and enablers of component-level circular design</b>
+              <span class="tbook-sub">A case study of a Bosch liquid water-propane heat pump</span>
+              <span class="tbook-author">Sumera Sulaiman S</span>
+              <small>Linköping University · 2026</small>
+            </span>
+            <span class="grade-stamp" aria-hidden="true">Grade A</span>
+          </span>
+          <span class="tbook-inside" aria-hidden="true">
+            <span class="ex-libris">
+              <small>Case company</small>
+              <b>Bosch Thermoteknik</b>
+              <small>Tranås, Sweden</small>
+              <span class="script">with gratitude</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Skills materiality matrix, pinned on graph paper -->
+    <section id="skills">
+      <div class="graph paper">
+        <span class="tape t1" aria-hidden="true"></span>
+        <span class="tape t2" aria-hidden="true"></span>
+        <p class="kicker">Skills materiality matrix</p>
+        <h2>What I bring</h2>
+        <p class="matrix-note">Like a double materiality assessment: how much the roles I'm aiming for ask for each skill, against how much experience I have with it. The scores are my own view, with the same threshold of 3 out of 5 I used for H&amp;M. Hover or tap a pin to see where I used it.</p>
+
+        <div class="matrix">
+          <span class="threshold-x"></span>
+          <span class="threshold-y"></span>
+          <span class="quadrant">Core skills</span>
+
+          <button type="button" class="dot flip" style="--x:5; --y:5" data-note="Axfood inventory · SSAB pathway · packaging dashboard">Excel</button>
+          <button type="button" class="dot framework flip" style="--x:5; --y:4.2" data-note="Axfood Scope 1–3 inventory">GHG Protocol</button>
+          <button type="button" class="dot framework flip" style="--x:4.85; --y:3.8" data-note="H&amp;M double materiality · waste reporting (ESRS E5)">CSRD / ESRS</button>
+          <button type="button" class="dot framework flip" style="--x:4; --y:4" data-note="HSE internship at Bosch, helped with the ISO 14001 audit">ISO 14001</button>
+          <button type="button" class="dot framework" style="--x:4; --y:3.5" data-note="MSc coursework · steel flask footprint">LCA (ISO 14040/44)</button>
+          <button type="button" class="dot framework" style="--x:4; --y:3" data-note="Waste reporting against GRI 306">GRI</button>
+          <button type="button" class="dot" style="--x:4; --y:2.5" data-note="EU ETS dashboard">Power BI</button>
+          <button type="button" class="dot framework" style="--x:3; --y:3.3" data-note="Master's thesis at Bosch">Circular design</button>
+          <button type="button" class="dot framework" style="--x:3; --y:3" data-note="Steel flask carbon footprint">ISO 14067</button>
+          <button type="button" class="dot framework flip" style="--x:3; --y:2.75" data-note="SSAB target pathway">SBTi</button>
+          <button type="button" class="dot" style="--x:3; --y:2.5" data-note="EU ETS notebook · Kaggle courses">Python</button>
+          <button type="button" class="dot flip" style="--x:2.5; --y:3" data-note="Steel flask carbon footprint">openLCA</button>
+          <button type="button" class="dot framework" style="--x:3.5; --y:1.15" data-note="Next on my learning list">EU Taxonomy</button>
+          <button type="button" class="dot" style="--x:2; --y:5" data-note="Norrköping flood map · earlier GIS roles">QGIS</button>
+
+          <p class="axis axis-x">Demand in roles I'm aiming for →</p>
+          <p class="axis axis-y">My experience →</p>
+        </div>
+
+        <p class="legend"><span class="pin-key tool"></span> Tool <span class="pin-key framework"></span> Framework</p>
+      </div>
+    </section>
+
+    <!-- 6. Departure card, out of an envelope -->
+    <section id="departure">
+      <div class="section-head">
+        <p class="kicker">Departure card · before you go</p>
+        <h2>How was your <em>journey?</em></h2>
+      </div>
+
+      <div class="envelope env-small" data-envelope>
+        <div class="env-back" aria-hidden="true"></div>
+
+        <form class="departure-card paper" id="departure-form" action="https://formspree.io/f/mjyrjpyv" method="POST">
+          <div class="postmark" aria-hidden="true">
+            <span class="post-stamp"><span>Sverige</span><b>Tack</b><span>2026</span></span>
+            <svg class="post-circle" viewBox="0 0 100 100">
+              <defs><path id="postmark-ring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+              <circle cx="50" cy="50" r="46"/>
+              <text><textPath href="#postmark-ring">LINKÖPING · POSTCARD ·</textPath></text>
+            </svg>
+          </div>
+
+          <fieldset class="rating">
+            <legend>Rate your visit</legend>
+            <div class="rating-options">
+              <label><input type="radio" name="rating" value="1"><span>1</span></label>
+              <label><input type="radio" name="rating" value="2"><span>2</span></label>
+              <label><input type="radio" name="rating" value="3"><span>3</span></label>
+              <label><input type="radio" name="rating" value="4"><span>4</span></label>
+              <label><input type="radio" name="rating" value="5"><span>5</span></label>
+            </div>
+            <p class="rating-ends"><span>Bumpy ride</span><span>First class</span></p>
+          </fieldset>
+
+          <label class="field">One skill I should build next
+            <input type="text" name="skill" maxlength="200">
+          </label>
+
+          <label class="field">Your advice on today's job market
+            <textarea name="advice" rows="4" maxlength="1500"></textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field">Name (optional)
+              <input type="text" name="name" maxlength="100">
+            </label>
+            <label class="field">Email, only if you'd like a reply
+              <input type="email" name="email" maxlength="150">
+            </label>
+          </div>
+
+          <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button type="submit" class="send">Stamp &amp; send ↗</button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+          <span class="received">Received ✓<small>Tack!</small></span>
+        </form>
+
+        <div class="env-front" aria-hidden="true">
+          <span class="env-to script">A postcard for you</span>
+          <span class="env-from">Open it, write a line, send it back</span>
+          <span class="env-postage"><span>Sverige</span><b>SUS</b><span>2026</span></span>
+        </div>
+        <div class="env-flap" aria-hidden="true"><span class="wax">SS</span></div>
+        <button type="button" class="env-open" aria-label="Open the envelope">Open ↗</button>
+      </div>
+    </section>
+
+    <!-- 7. Contact: the customer service card -->
     <section id="contact">
-      <h2>Contact</h2>
-            <p><a class="download" href="Sumera_Sulaiman_Assembly_Manual.pdf" download>Download the assembly manual ↓</a> <span class="file-info">PDF · 15 sheets · 9.5 MB</span></p>
-      <a href="https://www.linkedin.com/in/sumera-sulaiman">LinkedIn</a> · <a href="https://github.com/sumera-sulaiman">GitHub</a>
+      <div class="service paper">
+        <div class="service-left">
+          <p class="kicker">Customer service · sheet 15</p>
+          <h2>Questions about <em>this model?</em></h2>
+          <p class="script service-script">let's build something meaningful together</p>
+          <div class="spin-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="badge-ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <g class="badge-spin"><text textLength="285" lengthAdjust="spacing"><textPath href="#badge-ring">LET'S STAY IN TOUCH · HÖRS SNART ·</textPath></text></g>
+              <path class="badge-mail" d="M44 50 h32 v22 h-32 z M44 50 l16 12 l16 -12"/>
+            </svg>
+          </div>
+        </div>
+
+        <ul class="service-list">
+          <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg></span>
+            <span class="s-text"><small>Email</small><a href="mailto:sulaimansumeras@gmail.com">sulaimansumeras@gmail.com</a></span>
+            <button type="button" class="copy" id="copy-email" data-copy="sulaimansumeras@gmail.com">Copy</button>
+          </li>
+          <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h3v11H4z M5.5 4.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3 M10 9h3v1.6c.6-1 1.8-1.8 3.4-1.8C19 8.8 20 10.4 20 13v7h-3v-6.4c0-1.6-.6-2.4-1.9-2.4-1.4 0-2.1 1-2.1 2.4V20h-3z"/></svg></span>
+            <span class="s-text"><small>LinkedIn</small><a href="https://www.linkedin.com/in/sumera-sulaiman">linkedin.com/in/sumera-sulaiman ↗</a></span>
+          </li>
+          <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5 M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6 0-1.2-.4-2.3-1.2-3.2.1-.3.5-1.5-.1-3.2 0 0-1-.3-3.3 1.2a11 11 0 0 0-6 0C7.1 2.8 6.1 3.1 6.1 3.1c-.6 1.7-.2 2.9-.1 3.2A4.6 4.6 0 0 0 4.8 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
+            <span class="s-text"><small>GitHub</small><a href="https://github.com/sumera-sulaiman">github.com/sumera-sulaiman ↗</a></span>
+          </li>
+          <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 13h7 M9 17h5"/></svg></span>
+            <span class="s-text"><small>Assembly manual</small><a href="Sumera_Sulaiman_Assembly_Manual.pdf" download>Download the PDF ↓</a></span>
+            <span class="file-info">15 sheets · 9.5 MB</span>
+          </li>
+          <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 7.5a2 2 0 1 1 0 4a2 2 0 0 1 0-4"/></svg></span>
+            <span class="s-text"><small>Based in</small>Linköping, Sweden</span>
+          </li>
+        </ul>
+
+        <p class="warranty">Warranty: lifelong learning included.</p>
+      </div>
     </section>
 
   </main>
 
-  <!-- 7. Footer: the title block -->
-  <footer>
-    <p>Drawn by S. Sulaiman · Sheet 01 / 01 · 2026</p>
-        <p class="swedish">Swedish word of the day · <span id="swedish-word"></span></p>
-            <p class="weight" id="page-weight"></p>
+  <!-- 8. Footer: the product label -->
+  <footer class="label-footer">
+    <p class="tack script" id="tack">tack för besöket!</p>
+    <p class="tack-meaning">thank you for visiting</p>
+
+    <div class="product-label paper">
+      <div class="pl-cell">
+        <small>Product</small>
+        <span>Sumera Sulaiman S · Model SUS-2026</span>
+      </div>
+      <div class="pl-cell">
+        <small>Version history</small>
+        <span><b>v1.0</b> · 29 Dec 2026 · first launch</span>
+      </div>
+      <div class="pl-cell">
+        <small>This visit's footprint</small>
+        <span id="footprint">Calculating…</span>
+      </div>
+      <div class="pl-cell">
+        <small>Built with</small>
+        <span>HTML, CSS and JavaScript · no frameworks, no trackers</span>
+      </div>
+      <div class="pl-cell pl-wide">
+        <span class="barcode" aria-hidden="true"></span>
+        <span>Drawn by S. Sulaiman · Sheet 01 / 01 · 2026</span>
+      </div>
+    </div>
   </footer>
 
   <script src="script.js"></script>
-    <script src="scene.js"></script>
+  <script src="scene.js"></script>
 </body>
 </html>
