@@ -88,16 +88,43 @@
     <p class="scene-caption night-only">FIG. 0 · Aurora borealis and a northern shore</p>
   </div>
 
+   <div class="loop-wrap">
+    <button id="loop" class="loop" type="button" aria-label="Product life cycle: Raw material. Scroll to move through it.">
+      <svg class="loop-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <marker id="loop-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z"/>
+          </marker>
+        </defs>
+        <g class="loop-track">
+          <path d="M50 8 A42 42 0 0 1 92 50"/>
+          <path d="M92 50 A42 42 0 0 1 50 92"/>
+          <path d="M50 92 A42 42 0 0 1 8 50"/>
+          <path d="M8 50 A42 42 0 0 1 50 8"/>
+        </g>
+        <g class="loop-fill">
+          <path class="arc" pathLength="100" marker-end="url(#loop-arrow)" d="M53 8.1 A42 42 0 0 1 91.9 47"/>
+          <path class="arc" pathLength="100" marker-end="url(#loop-arrow)" d="M91.9 53 A42 42 0 0 1 53 91.9"/>
+          <path class="arc" pathLength="100" marker-end="url(#loop-arrow)" d="M47 91.9 A42 42 0 0 1 8.1 53"/>
+          <path class="arc" pathLength="100" marker-end="url(#loop-arrow)" d="M8.1 47 A42 42 0 0 1 47 8.1"/>
+        </g>
+      </svg>
+      <span class="loop-centre" aria-hidden="true">
+        <span class="loop-num">01</span>
+        <span class="loop-name">Raw<br>material</span>
+      </span>
+    </button>
 
-  <div id="lifecycle">
-    <div id="lifecycle-fill"></div>
-    <ol>
-      <li>Raw material</li>
-      <li>Production</li>
-      <li>Use</li>
-      <li>End of life</li>
-    </ol>
+    <div class="loop-card">
+      <p class="loop-card-title">Life cycle of this passport</p>
+      <button type="button" class="loop-step" data-step="0"><b>01</b> Raw material · where I come from</button>
+      <button type="button" class="loop-step" data-step="1"><b>02</b> Production · what I've made</button>
+      <button type="button" class="loop-step" data-step="2"><b>03</b> Use · what I bring</button>
+      <button type="button" class="loop-step" data-step="3"><b>04</b> End of life · what comes next</button>
+    </div>
   </div>
+  <p class="loop-toast" id="loop-toast" role="status"></p>
+
   <!-- 1. Top bar -->
   <header>
     <p class="logo">S. Sulaiman</p>

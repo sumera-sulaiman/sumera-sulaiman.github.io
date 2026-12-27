@@ -126,53 +126,304 @@ footer {
   padding-bottom: 32px;
 }
 
-/* ---------- Life-cycle scroll bar ---------- */
-body {
-  padding-top: 28px;
-}
-
-#lifecycle {
+/* ---------- Circularity loop (replaces the old lifecycle bar) ---------- */
+.loop-wrap {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 28px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--ink);
-  z-index: 50;
+  left: 22px;
+  bottom: 22px;
+  z-index: 90;
 }
 
-#lifecycle-fill {
+/* #loop and !important-free overrides so the site's own button styles don't change it */
+#loop.loop,
+#loop.loop:hover,
+#loop.loop:focus-visible {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--ink);
+}
+
+.loop {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 24px rgba(30, 40, 30, 0.14);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.loop-wrap:hover .loop,
+.loop:focus-visible {
+  transform: scale(1.06);
+}
+
+.loop-ring {
   position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 3px;
-  width: 0;
-  background: var(--ink);
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  overflow: visible;
 }
 
-#lifecycle ol {
-  list-style: none;
-  margin: 0 auto;
-  max-width: 1000px;
-  padding: 0 16px;
-  height: 100%;
+.loop-ring path {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.loop-track path {
+  stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.loop-fill .arc {
+  stroke: #3F7E44;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0));
+  transition: stroke-dashoffset 0.25s linear, stroke 0.4s ease;
+}
+
+#loop-arrow path {
+  fill: #3F7E44;
+}
+
+/* an arrowhead only shows once its arc is complete */
+.loop-fill .arc:not(.done) {
+  marker-end: none;
+}
+
+.loop-centre {
+  position: absolute;
+  inset: 0;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+  transition: opacity 0.3s ease;
 }
 
-#lifecycle li {
+.loop-num {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  opacity: 0.55;
+}
+
+.loop-name {
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+}
+
+.loop-centre.swap {
+  opacity: 0;
+}
+
+/* hover card: solid, stays open while you hover it, steps are clickable */
+.loop-card {
+  position: absolute;
+  left: calc(100% + 12px);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: max-content;
+  padding: 14px 10px 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgba(30, 40, 30, 0.2);
+  color: var(--ink);
+  font-family: var(--mono);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+/* an invisible bridge so the card stays open while the mouse moves onto it */
+.loop-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 14px;
+}
+
+.loop-wrap:hover .loop-card,
+.loop-wrap:focus-within .loop-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+/* hide the card while the recycle message shows */
+.loop-wrap.recycling .loop-card {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loop-card-title {
+  margin: 0 6px 6px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.loop-card .loop-step,
+.loop-card .loop-step:hover,
+.loop-card .loop-step:focus-visible {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.loop-card .loop-step:hover,
+.loop-card .loop-step:focus-visible {
+  background: color-mix(in srgb, #3F7E44 12%, transparent);
+  color: var(--ink);
+}
+
+.loop-card .loop-step.now {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.loop-step b {
+  margin-right: 6px;
+  font-weight: 400;
+  color: #3F7E44;
+}
+
+/* the loop closes: the circle spins once and offers to recycle */
+.loop.closed {
+  box-shadow: 0 0 0 4px rgba(63, 126, 68, 0.18), 0 6px 24px rgba(30, 40, 30, 0.14);
+}
+
+.loop.closed .loop-ring {
+  animation: loop-spin 1.2s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes loop-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.loop.closed .loop-num {
+  font-size: 16px;
+  opacity: 1;
+  color: #3F7E44;
+}
+
+/* toast after recycling */
+.loop-toast {
+  position: fixed;
+  left: 126px;
+  bottom: 48px;
+  z-index: 90;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(30, 40, 30, 0.14);
   font-family: var(--mono);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #999999;
-  transition: color 0.3s;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-#lifecycle li.current {
-  color: var(--ink);
+.loop-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* night: the loop glows like the aurora */
+body.dark .loop-fill .arc,
+body.dark #loop-arrow path {
+  stroke: #6FE3B5;
+  fill: #6FE3B5;
+}
+
+body.dark .loop-fill .arc {
+  fill: none;
+  filter: drop-shadow(0 0 3px rgba(111, 227, 181, 0.7));
+}
+
+body.dark .loop-card .loop-step:hover {
+  background: rgba(111, 227, 181, 0.12);
+}
+
+body.dark .loop-step b,
+body.dark .loop.closed .loop-num {
+  color: #6FE3B5;
+}
+
+body.dark .loop.closed {
+  box-shadow: 0 0 0 4px rgba(111, 227, 181, 0.18), 0 0 26px rgba(111, 227, 181, 0.25);
+}
+
+/* phone: smaller, no hover card */
+@media (max-width: 600px) {
+  .loop-wrap {
+    left: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .loop {
+    width: 72px;
+    height: 72px;
+  }
+
+  .loop-name {
+    font-size: 7px;
+  }
+
+  .loop-card {
+    display: none;
+  }
+
+  .loop-toast {
+    left: 96px;
+    bottom: calc(34px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop.closed .loop-ring {
+    animation: none;
+  }
 }
 
 /* ---------- Exploded cards ---------- */

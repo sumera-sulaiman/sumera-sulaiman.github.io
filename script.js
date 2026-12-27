@@ -31,23 +31,113 @@ buttons.forEach(function (button) {
   });
 });
 
-// ---------- Life-cycle scroll bar ----------
-const fill = document.querySelector("#lifecycle-fill");
-const stages = document.querySelectorAll("#lifecycle li");
+// ---------- Circularity loop (replaces the old lifecycle bar) ----------
+(function () {
+  const loop = document.getElementById("loop");
+  if (!loop) return;
 
-function updateLifecycle() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  fill.style.width = (progress * 100) + "%";
+  const arcs = loop.querySelectorAll(".arc");
+  const centre = loop.querySelector(".loop-centre");
+  const num = loop.querySelector(".loop-num");
+  const name = loop.querySelector(".loop-name");
+  const wrap = loop.closest(".loop-wrap");
+  const steps = wrap.querySelectorAll(".loop-step");
+  const toast = document.getElementById("loop-toast");
 
-  const current = Math.min(stages.length - 1, Math.floor(progress * stages.length));
-  stages.forEach(function (stage, index) {
-    stage.classList.toggle("current", index === current);
+  const stages = [
+    { n: "01", label: "Raw<br>material", text: "Raw material" },
+    { n: "02", label: "Production", text: "Production" },
+    { n: "03", label: "Use", text: "Use" },
+    { n: "04", label: "End of<br>life", text: "End of life" }
+  ];
+
+  let current = -1;
+  let closed = false;
+  let loops = 0;
+
+  function setCentre(n, label) {
+    centre.classList.add("swap");
+    setTimeout(function () {
+      num.innerHTML = n;
+      name.innerHTML = label;
+      centre.classList.remove("swap");
+    }, 180);
+  }
+
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+
+    // each arc fills its own quarter of the page
+    arcs.forEach(function (arc, i) {
+      const part = Math.min(Math.max((progress - i / 4) * 4, 0), 1);
+      arc.style.setProperty("--p", (part * 100).toFixed(1));
+      arc.classList.toggle("done", part >= 0.999);
+    });
+
+    const isClosed = progress >= 0.985;
+    if (isClosed !== closed) {
+      closed = isClosed;
+      loop.classList.toggle("closed", closed);
+      if (closed) {
+        setCentre("↺", "Recycle");
+        loop.setAttribute("aria-label", "Loop closed. Recycle: go back to the top.");
+      } else {
+        current = -1; // force the stage name back
+      }
+    }
+
+    if (!closed) {
+      const stage = Math.min(Math.floor(progress * 4), 3);
+      if (stage !== current) {
+        current = stage;
+        setCentre(stages[stage].n, stages[stage].label);
+        loop.setAttribute("aria-label", "Product life cycle: " + stages[stage].text + ". Scroll to move through it.");
+        steps.forEach(function (s, i) {
+          s.classList.toggle("now", i === stage);
+        });
+      }
+    }
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    wrap.classList.add("recycling");
+    setTimeout(function () {
+      toast.classList.remove("show");
+      wrap.classList.remove("recycling");
+    }, 3200);
+  }
+
+  loop.addEventListener("click", function () {
+    if (closed) {
+      loops += 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(loops === 1
+        ? "♻ Recycled · nothing wasted, back to raw material"
+        : "♻ Recycled again · loop " + loops + ", circularity rate 100%");
+    } else {
+      // jump to the start of the next stage
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const next = Math.min(current + 1, 4) / 4;
+      window.scrollTo({ top: max * next, behavior: "smooth" });
+    }
   });
-}
 
-window.addEventListener("scroll", updateLifecycle);
-updateLifecycle();
+  // click a stage in the card to go straight there
+  steps.forEach(function (step) {
+    step.addEventListener("click", function () {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const i = Number(step.dataset.step);
+      window.scrollTo({ top: max * (i / 4) + (i ? 2 : 0), behavior: "smooth" });
+    });
+  });
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
 
 // ---------- Night mode ----------
 const themeToggle = document.querySelector("#theme-toggle");
