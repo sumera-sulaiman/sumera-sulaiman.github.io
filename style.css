@@ -1286,8 +1286,28 @@ button.env-open {
 .env-back,
 .env-front {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--env-h, 100%);
   border-radius: 6px;
+}
+
+/* while sealed, the envelope has its own shape and the letter waits inside */
+.envelope.sealed {
+  aspect-ratio: 1.5 / 1;
+  max-height: 520px;
+}
+
+.envelope.sealed > .paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* while opening, the letter unfolds downwards out of the envelope */
+.envelope.opening {
+  clip-path: inset(-100vh -40px 0 -40px);
 }
 
 .env-back {
@@ -1362,7 +1382,7 @@ button.env-open {
   right: 0;
   top: 0;
   z-index: 4;
-  height: 52%;
+  height: calc(var(--env-h, 100%) * 0.52);
   transform-origin: top center;
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.5s ease 0.6s;
@@ -3547,8 +3567,12 @@ button.sticky-tuck {
     gap: 2px;
   }
 
+  .envelope.sealed {
+    aspect-ratio: 1.25 / 1;
+  }
+
   .env-to {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .env-from {

@@ -292,11 +292,27 @@ document.querySelector("#swedish-meaning").textContent = word[1];
 
   function open(env) {
     if (!env.classList.contains("sealed")) return;
+    const paper = env.querySelector(".paper");
+
+    // keep the envelope parts at the envelope's size, then let the letter unfold
+    const startHeight = env.offsetHeight;
+    env.style.setProperty("--env-h", startHeight + "px");
+    env.style.height = startHeight + "px";
     env.classList.remove("sealed");
     env.classList.add("opening");
+
+    const fullHeight = paper.offsetHeight;
+    requestAnimationFrame(function () {
+      env.style.transition = "height 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s";
+      env.style.height = fullHeight + "px";
+    });
+
     setTimeout(function () {
       env.classList.remove("opening");
       env.classList.add("opened");
+      env.style.height = "";
+      env.style.transition = "";
+      env.style.removeProperty("--env-h");
     }, 1800);
   }
 
