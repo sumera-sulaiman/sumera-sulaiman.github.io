@@ -660,12 +660,12 @@ body.locked {
   bottom: 0;
   width: 100%;
   height: 40vh;
-  background: url("images/landing-heath.webp") center bottom / cover no-repeat;
+  background: url("images/landing-heath.webp") center top / cover no-repeat;
   mix-blend-mode: multiply;
-  opacity: 0.8;
-  filter: brightness(1.12) saturate(0.9);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  opacity: 0.75;
+  filter: brightness(1.15) saturate(0.9);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
   animation: hills-breathe 40s ease-in-out infinite alternate;
 }
 
@@ -674,11 +674,7 @@ body.locked {
   to   { transform: scale(1.04); }
 }
 
-.landing-hint {
-  padding: 3px 12px;
-  border-radius: 10px;
-  background: rgba(248, 244, 234, 0.85);
-}
+
 
 .book {
   position: relative;
@@ -1173,5 +1169,12 @@ body.locked {
   padding: 2px 10px;
   border-radius: 10px;
   background: rgba(248, 244, 234, 0.85);
+  color: #2F4A3A;
+}
+
+.landing-hint {
+  padding: 4px 14px;
+  border-radius: 10px;
+  background: rgba(248, 244, 234, 0.92);
   color: #2F4A3A;
 }
