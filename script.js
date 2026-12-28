@@ -12,9 +12,9 @@ const greetings = {
 };
 
 const orders = {
-  recruiter: ["projects", "skills", "thesis"],
-  phd: ["thesis", "projects", "skills"],
-  nerd: ["projects", "skills", "thesis"]
+  recruiter: ["projects", "skills", "record", "thesis"],
+  phd: ["thesis", "projects", "skills", "record"],
+  nerd: ["projects", "skills", "thesis", "record"]
 };
 
 const passes = document.querySelectorAll("#visitor button[data-visitor]");
@@ -459,6 +459,91 @@ document.querySelector("#swedish-meaning").textContent = word[1];
 
   window.addEventListener("resize", layout);
   layout();
+})();
+
+// ---------- Service record: visa pages full of stamps ----------
+(function () {
+  const section = document.querySelector("#record");
+  const visa = document.querySelector("#visa");
+  const detail = document.querySelector("#visa-detail");
+  const viewSwitch = document.querySelector("#record-view");
+  const entries = Array.from(section.querySelectorAll(".log-entry"));
+  const pages = visa.querySelectorAll(".visa-page");
+
+  // what each stamp looks like and where it lands (page, x, y, tilt)
+  const looks = [
+    { page: 0, shape: "rect",  ink: "#26476B", x: "30%", y: "27%", r: "-7deg", place: "Sverige · Tranås", org: "Bosch", role: "Thesis · R&D" },
+    { page: 0, shape: "round", ink: "#B23A2E", x: "72%", y: "30%", r: "9deg",  place: "Tranås", org: "Bosch", role: "HSE intern" },
+    { page: 0, shape: "oval",  ink: "#7A4E9A", x: "34%", y: "68%", r: "5deg",  place: "Linköping", org: "Navitas", role: "Volunteer" },
+    { page: 0, shape: "tag",   ink: "#7A4E9A", x: "72%", y: "74%", r: "-11deg", place: "Linköping", org: "ESN", role: "PR coordinator" },
+    { page: 1, shape: "round", ink: "#3F7E44", x: "28%", y: "24%", r: "8deg",  place: "India · Remote", org: "Abhyaz", role: "Civil eng. intern" },
+    { page: 1, shape: "oval",  ink: "#7A4E9A", x: "70%", y: "22%", r: "-6deg", place: "India", org: "HSWS", role: "Volunteer" },
+    { page: 1, shape: "tag",   ink: "#7A4E9A", x: "33%", y: "57%", r: "-12deg", place: "UAE · Dubai", org: "Dubai Cares", role: "Volunteer" },
+    { page: 1, shape: "rect",  ink: "#26476B", x: "71%", y: "58%", r: "6deg",  place: "UAE · Sharjah", org: "Savills", role: "Intern" },
+    { page: 1, shape: "round", ink: "#B23A2E", x: "48%", y: "84%", r: "-4deg", place: "UAE · Dubai", org: "RTA", role: "Traffic safety" }
+  ];
+
+  const stamps = entries.map(function (entry, i) {
+    const look = looks[i];
+    const date = entry.querySelector(".log-date").textContent.replace(/\//g, ".");
+    const stamp = document.createElement("button");
+    stamp.type = "button";
+    stamp.className = "stamp " + look.shape;
+    stamp.style.setProperty("--x", look.x);
+    stamp.style.setProperty("--y", look.y);
+    stamp.style.setProperty("--r", look.r);
+    stamp.style.setProperty("--ink-c", look.ink);
+    stamp.setAttribute("aria-label", entry.querySelector("h3").textContent + ", " + entry.querySelector(".log-where").textContent);
+    stamp.innerHTML =
+      '<span class="s-place"></span><span class="s-org"></span><span class="s-role"></span><span class="s-date"></span>';
+    stamp.querySelector(".s-place").textContent = look.place;
+    stamp.querySelector(".s-org").textContent = look.org;
+    stamp.querySelector(".s-role").textContent = look.role;
+    stamp.querySelector(".s-date").textContent = date;
+    stamp.addEventListener("click", function () { show(i); });
+    pages[look.page].appendChild(stamp);
+    return stamp;
+  });
+
+  function show(i) {
+    const entry = entries[i];
+    detail.innerHTML = "";
+    detail.appendChild(entry.querySelector(".log-date").cloneNode(true));
+    detail.appendChild(entry.querySelector(".log-body").cloneNode(true));
+    detail.appendChild(entry.querySelector(".log-chip").cloneNode(true));
+    detail.classList.toggle("volunteer", entry.dataset.type === "volunteer");
+    detail.style.setProperty("--ink-c", looks[i].ink);
+    stamps.forEach(function (s, j) { s.classList.toggle("current", j === i); });
+  }
+
+  show(0);
+
+  // the visa pages are for sighted visitors; screen readers get the list
+  visa.setAttribute("aria-hidden", "false");
+  visa.setAttribute("role", "group");
+  visa.setAttribute("aria-label", "Visa pages with one stamp per role");
+
+  // stamps land one by one when the pages come into view
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    stamps.forEach(function (s) { s.classList.add("pending"); });
+    new IntersectionObserver(function (items, observer) {
+      if (!items[0].isIntersecting || document.body.classList.contains("locked")) return;
+      observer.disconnect();
+      stamps.forEach(function (s, i) {
+        setTimeout(function () {
+          s.classList.add("landed");
+          s.classList.remove("pending");
+        }, 250 + i * 170);
+      });
+    }, { threshold: 0.35 }).observe(visa);
+  }
+
+  // list view for anyone who'd rather read a plain list
+  viewSwitch.addEventListener("click", function () {
+    const list = !section.classList.contains("list-mode");
+    section.classList.toggle("list-mode", list);
+    viewSwitch.setAttribute("aria-pressed", list ? "true" : "false");
+  });
 })();
 
 // ---------- Thesis: the cover opens ----------
