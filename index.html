@@ -8,7 +8,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cutive+Mono&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preload" href="images/landing-heath.webp" as="image" type="image/webp" fetchpriority="high">
+  <script>
+    // hide the passport for a moment until its painting and fonts are ready, so it appears in one smooth step
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js", "loading");
+      var done = false;
+      function ready() {
+        if (done) return;
+        done = true;
+        root.classList.remove("loading");
+      }
+      var waits = [];
+      var painting = new Image();
+      painting.src = "images/landing-heath.webp";
+      if (painting.decode) waits.push(painting.decode().catch(function () {}));
+      if (document.fonts && document.fonts.load) {
+        ["40px Allura", "40px 'Playfair Display'", "14px 'IBM Plex Mono'", "14px 'Cutive Mono'"].forEach(function (font) {
+          waits.push(document.fonts.load(font).catch(function () {}));
+        });
+      }
+      Promise.all(waits).then(ready);
+      setTimeout(ready, 2500); // never wait longer than this on a slow connection
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="scene.css">
 </head>
@@ -393,8 +417,8 @@
         </div>
 
         <div class="stage" id="stage">
-          <figure class="slide" data-sheet="05"><img src="images/sheets/sheet-05.webp" alt="Sheet 05 of my assembly manual, Measure the emissions" width="1100" height="778" draggable="false"></figure>
-          <figure class="slide" data-sheet="06"><img src="images/sheets/sheet-06.webp" alt="Sheet 06, Set a target" width="1100" height="778" draggable="false"></figure>
+          <figure class="slide" data-sheet="05"><img src="images/sheets/sheet-05.webp" alt="Sheet 05 of my assembly manual, Measure the emissions" width="1100" height="778" loading="lazy" draggable="false"></figure>
+          <figure class="slide" data-sheet="06"><img src="images/sheets/sheet-06.webp" alt="Sheet 06, Set a target" width="1100" height="778" loading="lazy" draggable="false"></figure>
           <figure class="slide" data-sheet="07"><img src="images/sheets/sheet-07.webp" alt="Sheet 07, Count the whole value chain" width="1100" height="778" loading="lazy" draggable="false"></figure>
           <figure class="slide" data-sheet="08"><img src="images/sheets/sheet-08.webp" alt="Sheet 08, Find what matters" width="1100" height="778" loading="lazy" draggable="false"></figure>
           <figure class="slide" data-sheet="09"><img src="images/sheets/sheet-09.webp" alt="Sheet 09, Map the physical risk" width="1100" height="778" loading="lazy" draggable="false"></figure>

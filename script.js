@@ -854,3 +854,15 @@ document.querySelector("#skip-link").addEventListener("click", function (event) 
   content.focus();
   content.scrollIntoView();
 });
+
+// ---------- Load all booklet sheets once the visitor gets near the projects ----------
+(function () {
+  const sheets = document.querySelectorAll("#stage img");
+  if (!("IntersectionObserver" in window)) return;
+  const watcher = new IntersectionObserver(function (items) {
+    if (!items[0].isIntersecting) return;
+    sheets.forEach(function (img) { img.loading = "eager"; });
+    watcher.disconnect();
+  }, { rootMargin: "800px 0px" });
+  watcher.observe(document.querySelector("#projects"));
+})();
