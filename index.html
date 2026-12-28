@@ -13,7 +13,9 @@
   <link rel="stylesheet" href="scene.css">
 </head>
 <body>
-        <div id="landing">
+  <!-- hidden until a keyboard or screen-reader visitor reaches it -->
+  <a class="skip-link" id="skip-link" href="#content">Skip the animation and go to the content</a>
+        <div id="landing" role="region" aria-label="Passport cover">
       <div class="hills" aria-hidden="true"></div>
 
     <div class="book">
@@ -85,14 +87,14 @@
   </div>
   <div class="night-shore" aria-hidden="true"></div>
 
-  <div class="scene-bottom">
+  <div class="scene-bottom" role="complementary" aria-label="Closing view">
     <p class="scene-line">Every project here is a small attempt to keep this view.</p>
     <p class="scene-caption day-only">FIG. 0 · Landscape in watercolour · Public domain</p>
     <p class="scene-caption night-only">FIG. 0 · Aurora borealis and a northern shore</p>
   </div>
 
    <div class="loop-wrap">
-    <button id="loop" class="loop" type="button" aria-label="Product life cycle: Raw material. Scroll to move through it.">
+    <button id="loop" class="loop" type="button" aria-label="01 Raw material, a stage of the product life cycle. Scroll to move through it.">
       <svg class="loop-ring" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <marker id="loop-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
@@ -130,7 +132,7 @@
 
   <!-- Swedish word of the day: a sticky note on the side -->
   <aside class="sticky" id="sticky" aria-label="Swedish word of the day">
-    <button type="button" class="sticky-card" id="sticky-card" aria-label="Flip the note to see what the Swedish word means">
+    <button type="button" class="sticky-card" id="sticky-card">
       <span class="sticky-face sticky-front">
         <small>Swedish word of the day</small>
         <b id="swedish-word">fika</b>
@@ -139,17 +141,21 @@
       <span class="sticky-face sticky-back">
         <small>it means</small>
         <b id="swedish-meaning">a coffee break, but better</b>
+        <span class="sticky-say-it">say it like <i id="swedish-say">FEE-ka</i></span>
         <span class="sticky-hint">tap to flip back ↺</span>
       </span>
     </button>
-    <button type="button" class="sticky-tuck" id="sticky-tuck" aria-label="Tuck the note away" aria-expanded="true">
-      <span aria-hidden="true">sv</span>
+    <button type="button" class="sticky-say" id="sticky-say" aria-label="Hear the word said in Swedish" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="say-body" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="say-wave w1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="say-wave w2" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+    </button>
+    <button type="button" class="sticky-tuck" id="sticky-tuck" aria-label="sv note, tuck it away" aria-expanded="true">
+      <span>sv</span>
     </button>
   </aside>
 
   <!-- 1. Top bar: seal, tabs and switches -->
   <header class="topbar">
-    <a class="brand" href="#welcome" aria-label="Sumera's Passport, back to the welcome letter">
+    <a class="brand" href="#welcome">
       <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="seal-ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
         <circle class="seal-edge" cx="50" cy="50" r="47"/>
@@ -160,7 +166,7 @@
         <text class="seal-mono" x="50" y="60" text-anchor="middle">SS</text>
       </svg>
       <span class="wordmark">
-        <span class="wm-script">Sumera's</span>
+        <span class="wm-script">Sumera's</span><span class="sr-only"> </span>
         <span class="wm-caps">Passport</span>
       </span>
     </a>
@@ -181,10 +187,34 @@
         <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
         <span class="switch-text">Sound</span>
       </button>
+
+      <!-- accessibility settings -->
+      <div class="access" id="access">
+        <button type="button" class="access-btn" id="access-btn" aria-expanded="false" aria-controls="access-panel" aria-label="Access settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle class="fill" cx="12" cy="6.6" r="1.6"/><path d="M6.8 9.4l5.2 1 5.2-1M12 10.4v4.2M12 14.6l-2.6 4.4M12 14.6l2.6 4.4"/></svg>
+          <span class="switch-text">Access</span>
+        </button>
+        <div class="access-panel" id="access-panel" role="group" aria-labelledby="access-title" hidden>
+          <p class="access-title" id="access-title">Visit your way</p>
+          <button type="button" class="switch a11y-option" data-a11y="calm" aria-pressed="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="a11y-text"><b>Calm mode</b><small>No movement, no music</small></span>
+          </button>
+          <button type="button" class="switch a11y-option" data-a11y="big" aria-pressed="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="a11y-text"><b>Larger text</b><small>Everything a size bigger</small></span>
+          </button>
+          <button type="button" class="switch a11y-option" data-a11y="easy" aria-pressed="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="a11y-text"><b>Easy-read font</b><small>Plain letters, more space</small></span>
+          </button>
+          <p class="access-note">Saved in this browser only. Every booklet sheet also has a text version below it, and the whole page works with a keyboard.</p>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="content" tabindex="-1">
 
     <!-- 2. Welcome letter, out of an envelope -->
     <section id="welcome">
@@ -463,7 +493,7 @@
           <p class="tbook-fine">Public version · carried out with Bosch Thermoteknik in Tranås</p>
         </div>
 
-        <button type="button" class="tbook-cover" id="tbook-cover" aria-expanded="false" aria-label="Open the thesis">
+        <button type="button" class="tbook-cover" id="tbook-cover" aria-expanded="false">
           <span class="tbook-front">
             <span class="tbook-spine" aria-hidden="true"></span>
             <span class="tbook-foil">

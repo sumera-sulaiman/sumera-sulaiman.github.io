@@ -2,7 +2,24 @@
 // Sumera's Passport · script.js
 // ==========================================================
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ---------- Accessibility settings (saved in this browser only) ----------
+const a11yOptions = ["calm", "big", "easy"];
+const osReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let a11ySaved = {};
+try {
+  a11ySaved = JSON.parse(localStorage.getItem("a11y") || "{}") || {};
+} catch (error) {}
+
+// calm mode starts on by itself for people who turned off animations on their device
+if (!("calm" in a11ySaved) && osReducedMotion) {
+  a11ySaved.calm = true;
+}
+
+a11yOptions.forEach(function (name) {
+  document.body.classList.toggle(name, a11ySaved[name] === true);
+});
+
+const reduceMotion = document.body.classList.contains("calm");
 
 // ---------- Who's visiting? Boarding passes ----------
 const greetings = {
@@ -107,7 +124,7 @@ passes.forEach(function (pass) {
       if (stage !== current) {
         current = stage;
         setCentre(stages[stage].n, stages[stage].label);
-        loop.setAttribute("aria-label", "Product life cycle: " + stages[stage].text + ". Scroll to move through it.");
+        loop.setAttribute("aria-label", stages[stage].n + " " + stages[stage].text + ", a stage of the product life cycle. Scroll to move through it.");
         steps.forEach(function (s, i) {
           s.classList.toggle("now", i === stage);
         });
@@ -239,6 +256,31 @@ const swedishWords = [
   ["helg", "weekend"]
 ];
 
+// a rough guide to saying each word, for anyone who can't play sound
+const sayItLike = {
+  "utsläpp": "OOT-slepp", "mål": "mohl", "värdekedja": "VAIR-deh-ched-ya",
+  "väsentlighet": "veh-SENT-lee-hayt", "skyfall": "SHEE-fall",
+  "koldioxidavtryck": "KOHL-dee-ox-eed-AHV-trick", "avfall": "AHV-fall",
+  "cirkulär": "seer-koo-LAIR", "återbruk": "OH-ter-brook", "delar": "DAY-lar",
+  "kvalitet": "kva-lee-TAYT", "hållbarhet": "HOLL-bar-hayt",
+  "hållbar utveckling": "HOLL-bar OOT-veck-ling", "klimat": "klee-MAHT",
+  "klimatförändringar": "klee-MAHT-fur-EN-dring-ar", "växthusgaser": "VEX-hoos-gah-ser",
+  "koldioxid": "KOHL-dee-ox-eed", "förnybar energi": "FUR-nee-bar en-er-SHEE",
+  "energieffektivitet": "en-er-SHEE-eff-eck-tee-vee-TAYT", "fossilfri": "fo-SEEL-free",
+  "klimatneutral": "klee-MAHT-nev-TRAHL", "vindkraft": "VIND-kraft",
+  "solenergi": "SOOL-en-er-shee", "cirkulär ekonomi": "seer-koo-LAIR eh-ko-no-MEE",
+  "återvinning": "OH-ter-vin-ning", "källsortering": "SHELL-sor-tay-ring",
+  "pant": "pant", "miljö": "mil-YUR", "miljöpåverkan": "mil-YUR-poh-ver-kan",
+  "biologisk mångfald": "bee-o-LOH-gisk MONG-fald", "livscykelanalys": "LEEVS-sik-el-an-a-lees",
+  "hållbarhetsrapport": "HOLL-bar-hayts-ra-port", "översvämning": "UR-ver-svem-ning",
+  "allemansrätten": "AL-le-mans-ret-ten", "hej": "hey", "tack": "tack",
+  "välkommen": "VEL-kom-men", "god morgon": "goo MOR-ron", "ha det bra": "hah deh brah",
+  "ursäkta": "OOR-shek-ta", "varsågod": "VAR-sho-goo", "självklart": "SHELV-klart",
+  "jättebra": "YET-teh-brah", "snart": "snart", "kaffe": "KAF-feh", "fika": "FEE-ka",
+  "lagom": "LAH-gom", "mysig": "MEE-sig", "kollega": "ko-LAY-ga", "möte": "MUR-teh",
+  "jobb": "yob", "helg": "hely"
+};
+
 const today = new Date();
 const startOfYear = new Date(today.getFullYear(), 0, 0);
 const dayOfYear = Math.floor((today - startOfYear) / 86400000);
@@ -246,6 +288,39 @@ const word = swedishWords[dayOfYear % swedishWords.length];
 
 document.querySelector("#swedish-word").textContent = word[0];
 document.querySelector("#swedish-meaning").textContent = word[1];
+document.querySelector("#swedish-say").textContent = sayItLike[word[0]] || word[0];
+
+// hear the word: uses the Swedish voice already on the visitor's device (nothing is downloaded or tracked)
+(function () {
+  const sayButton = document.querySelector("#sticky-say");
+  if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) return;
+
+  function swedishVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(function (v) { return /^sv[-_]SE/i.test(v.lang); }) ||
+           voices.find(function (v) { return /^sv/i.test(v.lang); });
+  }
+
+  function check() {
+    sayButton.hidden = !swedishVoice();
+  }
+
+  check();
+  window.speechSynthesis.addEventListener("voiceschanged", check);
+
+  sayButton.addEventListener("click", function () {
+    const voice = swedishVoice();
+    if (!voice) return;
+    window.speechSynthesis.cancel();
+    const line = new SpeechSynthesisUtterance(word[0]);
+    line.voice = voice;
+    line.lang = voice.lang;
+    line.rate = 0.8;
+    line.onend = line.onerror = function () { sayButton.classList.remove("speaking"); };
+    sayButton.classList.add("speaking");
+    window.speechSynthesis.speak(line);
+  });
+})();
 
 // the sticky note flips, and can be tucked away
 (function () {
@@ -260,7 +335,7 @@ document.querySelector("#swedish-meaning").textContent = word[1];
   function setTucked(tucked) {
     sticky.classList.toggle("tucked", tucked);
     tuck.setAttribute("aria-expanded", tucked ? "false" : "true");
-    tuck.setAttribute("aria-label", tucked ? "Show the Swedish word of the day" : "Tuck the note away");
+    tuck.setAttribute("aria-label", tucked ? "sv note, show the Swedish word of the day" : "sv note, tuck it away");
   }
 
   let saved = null;
@@ -363,7 +438,7 @@ document.querySelector("#swedish-meaning").textContent = word[1];
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = String(i + 1).padStart(2, "0");
-    b.setAttribute("aria-label", "Sheet " + (i + 1) + ": " + specs[i].querySelector("h3").textContent);
+    b.setAttribute("aria-label", b.textContent + ", " + specs[i].querySelector("h3").textContent);
     b.addEventListener("click", function () { go(i); });
     li.appendChild(b);
     pips.appendChild(li);
@@ -675,7 +750,7 @@ scanButton.addEventListener("click", function () {
     landing.classList.remove("scanning");
     landing.classList.add("verified-state");
     scanStatus.textContent = "Verified · välkommen in";
-  }, 3200);
+  }, document.body.classList.contains("calm") ? 400 : 3200);
 
   setTimeout(function () {
     landing.classList.add("opened");
@@ -684,7 +759,7 @@ scanButton.addEventListener("click", function () {
     if (chosenPurpose) {
       chooseVisitor(chosenPurpose, false);
     }
-  }, 4700);
+  }, document.body.classList.contains("calm") ? 900 : 4700);
 });
 
 // ---------- Departure card ----------
@@ -712,4 +787,70 @@ departureForm.addEventListener("submit", async function (event) {
   } catch (error) {
     formStatus.textContent = "Couldn't send right now. Please try again later.";
   }
+});
+
+// ---------- Accessibility menu ----------
+(function () {
+  const access = document.querySelector("#access");
+  const button = document.querySelector("#access-btn");
+  const panel = document.querySelector("#access-panel");
+  const options = panel.querySelectorAll(".a11y-option");
+
+  function save() {
+    const state = {};
+    a11yOptions.forEach(function (name) {
+      state[name] = document.body.classList.contains(name);
+    });
+    try {
+      localStorage.setItem("a11y", JSON.stringify(state));
+    } catch (error) {}
+  }
+
+  options.forEach(function (option) {
+    const name = option.dataset.a11y;
+    option.setAttribute("aria-pressed", document.body.classList.contains(name) ? "true" : "false");
+
+    option.addEventListener("click", function () {
+      const on = !document.body.classList.contains(name);
+      document.body.classList.toggle(name, on);
+      option.setAttribute("aria-pressed", on ? "true" : "false");
+      // calm mode also stops the music
+      if (name === "calm" && on && typeof setSound === "function" && soundOn) {
+        setSound(false);
+      }
+      save();
+    });
+  });
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  button.addEventListener("click", function () {
+    setOpen(panel.hidden);
+  });
+
+  // close with Escape or a click outside
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !panel.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!panel.hidden && !access.contains(event.target)) setOpen(false);
+  });
+})();
+
+// ---------- Skip link: straight past the passport to the content ----------
+document.querySelector("#skip-link").addEventListener("click", function (event) {
+  event.preventDefault();
+  const landingEl = document.querySelector("#landing");
+  landingEl.classList.add("is-open", "verified-state", "opened");
+  document.body.classList.remove("locked");
+  const content = document.querySelector("#content");
+  content.focus();
+  content.scrollIntoView();
 });

@@ -210,7 +210,9 @@ soundButton.addEventListener("click", function () {
 
 // start softly when the visitor presses "Press to scan"
 document.querySelector("#scan-button").addEventListener("click", function () {
-  setSound(true);
+  if (!document.body.classList.contains("calm")) {
+    setSound(true);
+  }
 });
 
 // follow day / night mode

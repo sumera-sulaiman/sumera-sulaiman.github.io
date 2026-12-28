@@ -2178,7 +2178,7 @@ button.c-nav:hover {
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-family: var(--type);
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -4028,5 +4028,333 @@ body.dark .visa-detail.volunteer .log-chip {
   button.stamp.pending {
     opacity: 0.88;
     transform: translate(-50%, -50%) rotate(var(--r));
+  }
+}
+
+/* ==========================================================
+   6. Accessibility: skip link, settings menu, hear the word
+   ========================================================== */
+
+button.access-btn, button.access-btn:hover,
+button.sticky-say, button.sticky-say:hover {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* skip link: invisible until a keyboard visitor tabs to it */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#content:focus {
+  outline: none;
+}
+
+/* the settings button sits with the other switches */
+.access {
+  position: relative;
+}
+
+button.access-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button.access-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+button.access-btn svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+button.access-btn[aria-expanded="true"] svg {
+  color: var(--accent);
+}
+
+.access-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 90;
+  display: grid;
+  gap: 12px;
+  width: 270px;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--card-line);
+  border-radius: 3px;
+  background: var(--card);
+  background-image: var(--noise);
+  box-shadow: var(--shadow);
+  color: var(--card-ink);
+}
+
+.access-panel[hidden] {
+  display: none;
+}
+
+.access-title {
+  margin: 0 0 2px;
+  font-family: var(--type);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--card-soft);
+}
+
+.access-panel button.switch {
+  gap: 12px;
+  min-height: 40px;
+  color: var(--card-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.access-panel .switch-track {
+  flex: none;
+}
+
+.a11y-text {
+  display: grid;
+  gap: 1px;
+}
+
+.a11y-text b {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.a11y-text small {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--card-soft);
+}
+
+.access-note {
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-line);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--card-soft);
+}
+
+/* ---------- Hear the Swedish word ---------- */
+.sticky-say-it {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.sticky-say-it i {
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+button.sticky-say {
+  position: absolute;
+  right: 6px;
+  top: 112px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  color: #2E2A16;
+  cursor: pointer;
+  transform: rotate(3deg);
+  transition: background 0.2s ease;
+}
+
+button.sticky-say[hidden] {
+  display: none;
+}
+
+button.sticky-say:hover,
+button.sticky-say:focus-visible {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+button.sticky-say svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.sticky-say .say-body {
+  fill: currentColor;
+}
+
+button.sticky-say.speaking .say-wave {
+  animation: say-wave 0.9s ease-in-out infinite;
+}
+
+button.sticky-say.speaking .w2 {
+  animation-delay: 0.2s;
+}
+
+@keyframes say-wave {
+  50% { opacity: 0.2; }
+}
+
+/* leave room for the speaker on the note */
+.sticky-hint {
+  padding-right: 30px;
+}
+
+/* ---------- Calm mode: no movement, no music ---------- */
+body.calm *,
+body.calm *::before,
+body.calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+body.calm .day-sky .gull,
+body.calm .stars span {
+  animation: none !important;
+}
+
+/* ---------- Larger text ---------- */
+body.big main,
+body.big .label-footer {
+  zoom: 1.18;
+}
+
+body.big .sticky {
+  zoom: 1.12;
+}
+
+/* ---------- Easy-read font ---------- */
+body.easy {
+  --script: "Jost", "Segoe UI", Arial, sans-serif;
+  --type: "Jost", "Segoe UI", Arial, sans-serif;
+  --mono: "Jost", "Segoe UI", Arial, sans-serif;
+  --serif: "Jost", "Segoe UI", Arial, sans-serif;
+}
+
+body.easy main p,
+body.easy main li,
+body.easy main dd,
+body.easy .label-footer p {
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+body.easy main em,
+body.easy main i {
+  font-style: normal;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .access {
+    position: static;
+  }
+
+  .access-panel {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    width: auto;
+  }
+
+  body.big main,
+  body.big .label-footer {
+    zoom: 1.12;
+  }
+}
+
+/* text only screen readers hear */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the handwriting font is drawn small, so plain letters need a smaller size */
+body.easy .hello { font-size: 28px; }
+body.easy .service-script { font-size: 25px; }
+body.easy .tack { font-size: clamp(38px, 6vw, 64px); }
+body.easy .polaroid figcaption,
+body.easy .env-to { font-size: 0.75em; }
+
+body.easy .wm-script { font-size: 22px; }
+body.easy .tbook-author { font-size: 21px; }
+body.easy .quadrant { font-size: 18px; }
+body.easy .post-stamp b { font-size: 17px; }
+body.easy .sticky-face b { font-size: 24px; }
+
+/* labels on the sheet guides stay compact */
+body.easy .guides {
+  letter-spacing: 0;
+  font-size: 0.9em;
+}
+
+/* on phones the chart and the sheets keep their size, so nothing collides */
+@media (max-width: 900px) {
+  body.big .graph,
+  body.big .carousel {
+    zoom: 0.893;
+  }
+}
+
+@media (max-width: 600px) {
+  body.easy .g-note.n2,
+  body.easy .g-note.n4 {
+    display: none;
   }
 }
