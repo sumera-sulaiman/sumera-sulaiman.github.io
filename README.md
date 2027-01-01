@@ -47,10 +47,14 @@ Each project has its own repository on my [GitHub profile](https://github.com/su
 
 | Version | Date | What changed |
 |---|---|---|
-| v1.3 | 1 Jan 2027 | Skills matrix demand scores checked against Swedish job ads, Swedish word note starts tucked away on laptops |
+| v1.3 | 1 Jan 2027 | Skills matrix demand scores checked against Swedish job ads, Swedish word note starts tucked away on laptops, welcome letter fixed on small phones, ownership notice and security header |
 | v1.2 | 1 Jan 2027 | CV download, experience scale and new skills in the matrix, updated project cards and manual sheets, link preview image, tab icon, Skip button, phone fixes |
 | v1.1 | 28 Dec 2026 | Sound, spoken Swedish word of the day, Access menu, smoother first load |
 | v1.0 | 27 Dec 2026 | First version of the Digital Product Passport site |
+
+## Licence
+
+© 2026–2027 Sumera Sulaiman S. All rights reserved. The text, design, code and project images are my own work and may not be copied or reused without my permission. Background photos and fonts keep their own licences. See [LICENSE](LICENSE).
 
 ## Contact
 

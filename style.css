@@ -4507,6 +4507,25 @@ body.easy .guides {
   }
 }
 
+/* ownership line under the product label */
+.rights {
+  width: fit-content;
+  max-width: min(640px, calc(100% - 32px));
+  margin: 14px auto 0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-sizing: border-box;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: color-mix(in srgb, var(--ink) 85%, transparent);
+}
+
 /* very small phones: pin labels a touch smaller so none touch */
 @media (max-width: 380px) {
   button.dot {
