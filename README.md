@@ -47,6 +47,7 @@ Each project has its own repository on my [GitHub profile](https://github.com/su
 
 | Version | Date | What changed |
 |---|---|---|
+| v1.3 | 1 Jan 2027 | Skills matrix demand scores checked against Swedish job ads, Swedish word note starts tucked away on laptops |
 | v1.2 | 1 Jan 2027 | CV download, experience scale and new skills in the matrix, updated project cards and manual sheets, link preview image, tab icon, Skip button, phone fixes |
 | v1.1 | 28 Dec 2026 | Sound, spoken Swedish word of the day, Access menu, smoother first load |
 | v1.0 | 27 Dec 2026 | First version of the Digital Product Passport site |

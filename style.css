@@ -3471,7 +3471,7 @@ button.sticky-tuck {
   }
 
   .letter {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: 34px 26px 30px;
   }
@@ -4507,6 +4507,13 @@ body.easy .guides {
   }
 }
 
+/* very small phones: pin labels a touch smaller so none touch */
+@media (max-width: 380px) {
+  button.dot {
+    font-size: 8.8px;
+  }
+}
+
 /* the full name fits on two lines on phones */
 @media (max-width: 420px) {
   .letter h1 {
@@ -4545,8 +4552,34 @@ body.easy .guides {
 
 .letter-text .manual {
   display: flex;
-  width: max-content;
+  width: fit-content;
   max-width: 100%;
+}
+
+/* on small phones the download labels wrap instead of running off the letter */
+@media (max-width: 420px) {
+  .manual-text {
+    min-width: 0;
+  }
+
+  .manual-text b {
+    white-space: normal;
+    letter-spacing: 0.06em;
+  }
+
+  .origin-stops li {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .origin-stops b {
+    font-size: 16px;
+  }
+
+  .origin-stops small {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
 }
 
 /* ==========================================================

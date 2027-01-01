@@ -343,8 +343,8 @@ document.querySelector("#swedish-say").textContent = sayItLike[word[0]] || word[
     saved = localStorage.getItem("sticky");
   } catch (error) {}
 
-  // on phones the note starts tucked, so it never covers the page
-  setTucked(saved ? saved === "tucked" : window.innerWidth < 600);
+  // on phones and laptops the note starts tucked, so it never covers the page
+  setTucked(saved ? saved === "tucked" : window.innerWidth < 1500);
 
   tuck.addEventListener("click", function () {
     const tucked = !sticky.classList.contains("tucked");
