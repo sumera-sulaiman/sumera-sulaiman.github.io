@@ -464,17 +464,29 @@ body.dark .loop.closed {
 /* phone: smaller, no hover card */
 @media (max-width: 600px) {
   .loop-wrap {
-    left: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: auto;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
   }
 
   .loop {
-    width: 72px;
-    height: 72px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .loop-ring {
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
   }
 
   .loop-name {
-    font-size: 7px;
+    display: none;
+  }
+
+  .loop-num {
+    font-size: 11px;
+    opacity: 0.8;
   }
 
   .loop-card {
@@ -482,7 +494,8 @@ body.dark .loop.closed {
   }
 
   .loop-toast {
-    left: 96px;
+    left: auto;
+    right: 74px;
     bottom: calc(34px + env(safe-area-inset-bottom));
     max-width: calc(100vw - 110px);
   }
@@ -2573,13 +2586,14 @@ button.tbook-cover.open {
 .graph > .kicker,
 .graph > h2,
 .graph > .matrix-note,
+.graph > .matrix-scale,
 .graph > .legend {
   grid-column: 1;
 }
 
 .graph > .matrix {
   grid-column: 2;
-  grid-row: 1 / span 5;
+  grid-row: 1 / span 6;
 }
 
 .matrix-note {
@@ -2721,6 +2735,58 @@ button.dot.flip::after {
 button.dot.flip:hover::after,
 button.dot.flip:focus::after {
   transform: rotate(3deg);
+}
+
+button.dot br.ph {
+  display: none;
+}
+
+/* a pin whose note starts with another word than "Used in" */
+button.dot[data-lead]::after {
+  content: attr(data-lead) " · " attr(data-note);
+}
+
+/* pins near the right edge open their note to the left */
+button.dot.note-left::after {
+  left: auto;
+  right: calc(100% - 18px);
+  transform: rotate(3deg) translateY(6px);
+}
+
+button.dot.note-left:hover::after,
+button.dot.note-left:focus::after {
+  transform: rotate(3deg);
+}
+
+/* pins near the left edge open their note to the right */
+button.dot.flip.note-right::after {
+  left: calc(100% - 18px);
+  right: auto;
+  transform: rotate(-3deg) translateY(6px);
+}
+
+button.dot.flip.note-right:hover::after,
+button.dot.flip.note-right:focus::after {
+  transform: rotate(-3deg);
+}
+
+/* what the experience scores mean */
+.matrix-scale {
+  max-width: 660px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.matrix-scale b {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .axis {
@@ -3580,17 +3646,68 @@ button.sticky-tuck {
   }
 
   .graph {
-    padding: 30px 18px 26px;
+    padding: 30px 14px 26px;
     transform: none;
   }
 
   .matrix {
-    width: calc(100% - 40px);
-    margin: 36px 0 56px 36px;
+    width: calc(100% - 34px);
+    aspect-ratio: 2 / 3;
+    margin: 36px 0 56px 32px;
   }
 
   button.dot {
-    font-size: 10.5px;
+    padding: 1px 3px 1px 16px;
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+  }
+
+  button.dot {
+    left: calc((var(--xp, var(--x)) - 1) / 4 * 100%);
+    bottom: calc((var(--yp, var(--y)) - 1) / 4 * 100%);
+  }
+
+  button.dot.flip:not(.pswap),
+  button.dot.pswap:not(.flip) {
+    padding: 1px 16px 1px 3px;
+    transform: translate(calc(-100% + 6px), 50%);
+  }
+
+  button.dot.flip:not(.pswap)::before,
+  button.dot.pswap:not(.flip)::before {
+    left: auto;
+    right: 1px;
+  }
+
+  /* pins that open the other way on phones */
+  button.dot.flip.pswap {
+    padding: 1px 3px 1px 16px;
+    transform: translate(-6px, 50%);
+  }
+
+  button.dot.flip.pswap::before {
+    left: 1px;
+    right: auto;
+  }
+
+  button.dot.pswap:not(.flip)::after {
+    left: auto;
+    right: 10px;
+  }
+
+  button.dot.flip.pswap::after {
+    left: 10px;
+    right: auto;
+  }
+
+  button.dot::before {
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;
+  }
+
+  button.dot:not(.flip):not(.pswap) {
+    transform: translate(-6px, 50%);
   }
 
   button.dot::after {
@@ -3599,6 +3716,15 @@ button.sticky-tuck {
 
   button.dot .long {
     display: none;
+  }
+
+  button.dot br.ph {
+    display: inline;
+  }
+
+  button.dot:has(br.ph) {
+    line-height: 1.2;
+    text-align: left;
   }
 
   .departure-card {
@@ -4066,6 +4192,28 @@ button.sticky-say, button.sticky-say:hover {
   transform: translateY(0);
 }
 
+/* on the passport screen the skip link is always visible */
+body.locked .skip-link {
+  left: auto;
+  right: 16px;
+  top: 14px;
+  padding: 7px 14px;
+  border: 1px solid #2F4A3A;
+  border-radius: 20px;
+  background: rgba(248, 244, 234, 0.92);
+  color: #2F4A3A;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: none;
+}
+
+body.locked .skip-link:hover {
+  background: #2F4A3A;
+  color: #F8F4EA;
+}
+
 #content:focus {
   outline: none;
 }
@@ -4353,10 +4501,52 @@ body.easy .guides {
 }
 
 @media (max-width: 600px) {
-  body.easy .g-note.n2,
-  body.easy .g-note.n4 {
+  .g-note.n2,
+  .g-note.n4 {
     display: none;
   }
+}
+
+/* the full name fits on two lines on phones */
+@media (max-width: 420px) {
+  .letter h1 {
+    font-size: 38px;
+  }
+}
+
+/* on phones the status stamp sits under the photo, not on its caption */
+@media (max-width: 600px) {
+  .status-stamp {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: max-content;
+    margin: 22px 0 0 14px;
+  }
+}
+
+/* the CV sits under the manual as a single sheet */
+.cv-link {
+  margin-top: 14px;
+}
+
+.manual-book.cv-sheet {
+  width: 34px;
+  height: 44px;
+  border-left-width: 1px;
+  border-radius: 2px;
+  font-size: 9px;
+  transform: rotate(3deg);
+}
+
+.cv-link:hover .manual-book.cv-sheet {
+  transform: rotate(8deg) translateY(-4px);
+}
+
+.letter-text .manual {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
 }
 
 /* ==========================================================

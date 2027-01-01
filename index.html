@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sumera Sulaiman S, sustainability reporting, ESG data, environmental compliance and LCA. A portfolio built like a Digital Product Passport.">
   <title>Sumera Sulaiman S · Sustainability Portfolio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2F4A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sumera-sulaiman.github.io/">
+  <meta property="og:title" content="Sumera Sulaiman S · Sustainability Portfolio">
+  <meta property="og:description" content="Sustainability reporting, ESG data, environmental compliance and carbon footprints. 8 projects and a Grade A master's thesis, built like a Digital Product Passport.">
+  <meta property="og:image" content="https://sumera-sulaiman.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sumera's Passport, a green Digital Product Passport cover over a watercolour heath">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cutive+Mono&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -37,8 +50,8 @@
   <link rel="stylesheet" href="scene.css">
 </head>
 <body>
-  <!-- hidden until a keyboard or screen-reader visitor reaches it -->
-  <a class="skip-link" id="skip-link" href="#content">Skip the animation and go to the content</a>
+  <!-- a visible way past the passport intro -->
+  <a class="skip-link" id="skip-link" href="#content">Skip the intro <span aria-hidden="true">→</span></a>
         <div id="landing" role="region" aria-label="Passport cover">
       <div class="hills" aria-hidden="true"></div>
 
@@ -62,16 +75,16 @@
         <p class="mrz" aria-hidden="true">P&lt;SUS2026&lt;&lt;SULAIMAN&lt;&lt;SUMERA&lt;S&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>LIU2026&lt;MSC&lt;&lt;BITS&lt;CIVIL&lt;&lt;8PROJ&lt;&lt;GRADEA&lt;&lt;</p>
       </div>
 
-      <button class="cover" id="cover" aria-label="Open the passport">
+      <button class="cover" id="cover">
         <span class="cover-front">
           <span class="cover-title"><small>Digital Product</small>Passport</span>
           <svg class="emblem" viewBox="0 0 60 60" aria-hidden="true">
             <circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="1.5" pathLength="1"/>
             <path d="M30 46 V16 M30 32 C24 28 20 24 19 18 C26 19 29 24 30 32 M30 27 C36 23 40 19 41 13 C34 14 31 19 30 27" fill="none" stroke="currentColor" stroke-width="1.5" pathLength="1"/>
           </svg>
-          <span class="cover-sub">Model SUS-2026</span>
+          <span class="cover-sub">Model SUS-2026</span><span class="sr-only">, tap to open</span>
         </span>
-        <span class="cover-back">
+        <span class="cover-back" aria-hidden="true">
           <img class="photo" src="images/passport-photo.jpg" alt="Sumera Sulaiman S" width="400" height="500">
           <span class="side-title">Sumera<br>Sulaiman S<small>Signature</small><span class="signature">Sumera Sulaiman S</span></span>
           <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
@@ -257,13 +270,17 @@
 
             <dl class="specs-list">
               <div><dt>Roles</dt><dd>Sustainability reporting, ESG data, environmental compliance, LCA</dd></div>
-              <div><dt>Where</dt><dd>Sweden and Europe, the Middle East, Singapore</dd></div>
+              <div><dt>Where</dt><dd>Sweden and Europe, the Middle East, India, Singapore</dd></div>
               <div><dt>Also open to</dt><dd>A PhD in a related field</dd></div>
             </dl>
 
             <a class="manual" href="Sumera_Sulaiman_Assembly_Manual.pdf" download>
               <span class="manual-book" aria-hidden="true"><span>Assembly<br>manual</span></span>
               <span class="manual-text"><b>Download the assembly manual ↓</b><small>PDF · 15 sheets · 9.5 MB</small></span>
+            </a>
+            <a class="manual cv-link" href="Sumera_Sulaiman_S_CV.pdf" download>
+              <span class="manual-book cv-sheet" aria-hidden="true"><span>CV</span></span>
+              <span class="manual-text"><b>Download my CV ↓</b><small>PDF · 2 pages · 65 KB</small></span>
             </a>
           </div>
 
@@ -274,10 +291,10 @@
               <figcaption class="script">fuelled by coffee ☕</figcaption>
             </figure>
 
-            <p class="status-stamp" aria-label="Status: available now">
+            <p class="status-stamp" aria-label="Status: available now, Linköping, 2027">
               <span>Status</span>
               <b>Available now</b>
-              <span>Linköping · 2026</span>
+              <span>Linköping · 2027</span>
             </p>
 
             <div class="origin">
@@ -436,7 +453,7 @@
           <article class="spec" style="--sdg: #3F7E44">
             <p class="kicker">01 · SDG 13 · Climate action</p>
             <h3>Sweden's EU ETS emissions by sector</h3>
-            <p>Emissions fell 19.7% from 2013 to 2025, but steel rose 45%.</p>
+            <p>Emissions fell 19.7% from 2013 to 2025. Steel seems to rise 45%, but most of that is a reporting shift.</p>
             <p class="tools">Python · Power BI</p>
             <a href="https://github.com/sumera-sulaiman/sweden-eu-ets-emissions">View on GitHub →</a>
           </article>
@@ -478,7 +495,7 @@
           <article class="spec" style="--sdg: #BF8B2E">
             <p class="kicker">07 + 08 · SDG 12 · Responsible consumption</p>
             <h3>Waste reporting and the EU packaging dashboard</h3>
-            <p>Not recycled: 2.5% of Electrolux's waste versus 29% of Husqvarna's. EU packaging recycling reached 67.4% in 2023, and Sweden rose from 59.6% to 68.5%.</p>
+            <p>Electrolux reports 2.5% of its waste as not recycled and Husqvarna 29%, but the two can't be compared directly because the years, sites and definitions differ. EU packaging recycling reached 67.4% in 2023, and Sweden rose from 59.6% in 2021 to 68.5% in 2023.</p>
             <p class="tools">Excel · GRI 306 · ESRS E5 · Eurostat</p>
             <a href="https://github.com/sumera-sulaiman/waste-reporting-gri306-esrs-e5">Waste reporting on GitHub →</a>
             <a href="https://github.com/sumera-sulaiman/eu-packaging-waste-dashboard">Packaging dashboard on GitHub →</a>
@@ -549,26 +566,29 @@
         <p class="kicker">Skills materiality matrix</p>
         <h2>What I bring</h2>
         <p class="matrix-note">Like a double materiality assessment: how much the roles I'm aiming for ask for each skill, against how much experience I have with it. The scores are my own view, with the same threshold of 3 out of 5 I used for H&amp;M. Hover or tap a pin to see where I used it.</p>
+        <p class="matrix-scale"><b>Experience scores</b><br><span class="nowrap">5 = used often at work</span> · <span class="nowrap">4 = used at work or in my thesis</span> · <span class="nowrap">3 = one finished project</span> · <span class="nowrap">2 = coursework</span> · <span class="nowrap">1 = just starting</span></p>
 
         <div class="matrix">
           <span class="threshold-x"></span>
           <span class="threshold-y"></span>
           <span class="quadrant">Core skills</span>
 
-          <button type="button" class="dot flip" style="--x:5; --y:5" data-note="Axfood inventory · SSAB pathway · packaging dashboard">Excel</button>
-          <button type="button" class="dot framework flip" style="--x:5; --y:4.2" data-note="Axfood Scope 1–3 inventory">GHG Protocol</button>
-          <button type="button" class="dot framework flip" style="--x:4.85; --y:3.8" data-note="H&amp;M double materiality · waste reporting (ESRS E5)">CSRD / ESRS</button>
-          <button type="button" class="dot framework flip" style="--x:4; --y:4" data-note="HSE internship at Bosch, helped with the ISO 14001 audit">ISO 14001</button>
-          <button type="button" class="dot framework" style="--x:4; --y:3.5" data-note="MSc coursework · steel flask footprint">LCA<span class="long"> (ISO 14040/44)</span></button>
-          <button type="button" class="dot framework" style="--x:4; --y:3" data-note="Waste reporting against GRI 306">GRI</button>
-          <button type="button" class="dot" style="--x:4; --y:2.5" data-note="EU ETS dashboard">Power BI</button>
-          <button type="button" class="dot framework" style="--x:3; --y:3.3" data-note="Master's thesis at Bosch">Circular design</button>
-          <button type="button" class="dot framework" style="--x:3; --y:3" data-note="Steel flask carbon footprint">ISO 14067</button>
-          <button type="button" class="dot framework flip" style="--x:3; --y:2.75" data-note="SSAB target pathway">SBTi</button>
-          <button type="button" class="dot" style="--x:3; --y:2.5" data-note="EU ETS notebook · Kaggle courses">Python</button>
-          <button type="button" class="dot flip" style="--x:2.5; --y:3" data-note="Steel flask carbon footprint">openLCA</button>
-          <button type="button" class="dot framework flip" style="--x:3.5; --y:1.15" data-note="Next on my learning list">EU Taxonomy</button>
-          <button type="button" class="dot" style="--x:2; --y:5" data-note="Norrköping flood map · earlier GIS roles">QGIS</button>
+          <button type="button" class="dot flip" style="--x:5; --y:5; --xp:4.85; --yp:5.1" data-note="Axfood inventory · SSAB pathway · packaging dashboard">Excel</button>
+          <button type="button" class="dot framework flip" style="--x:5; --y:3.2; --xp:4.85; --yp:3" data-note="Axfood Scope 1–3 inventory">GHG Protocol</button>
+          <button type="button" class="dot framework flip" style="--x:4.85; --y:4.2" data-note="H&amp;M double materiality · waste reporting (ESRS E5) · waste data for CSRD-aligned reporting at Bosch">CSRD / ESRS</button>
+          <button type="button" class="dot framework note-left" style="--x:4; --y:4; --xp:3.85; --yp:3.9" data-note="HSE internship at Bosch, helped prepare the audits">ISO 14001 /<br class="ph"> 45001</button>
+          <button type="button" class="dot framework note-left" style="--x:4; --y:3.5" data-note="MSc coursework · steel flask footprint">LCA basics</button>
+          <button type="button" class="dot framework flip" style="--x:4; --y:3.2; --xp:3.85; --yp:3.2" data-note="Waste reporting against GRI 306">GRI</button>
+          <button type="button" class="dot note-left" style="--x:4; --y:3; --xp:4.15; --yp:3.2" data-note="EU ETS dashboard">Power BI</button>
+          <button type="button" class="dot flip" style="--x:3.7; --y:4; --xp:3.5; --yp:4" data-note="Natural hazard plan at Bosch · Norrköping flood map">Climate risk<span class="long"> assessment</span></button>
+          <button type="button" class="dot framework flip" style="--x:3; --y:4.2" data-note="Master's thesis at Bosch">Circular design</button>
+          <button type="button" class="dot pswap" style="--x:3.2; --y:4.2; --xp:3; --yp:3.8" data-note="Quarterly waste KPIs at Bosch">Waste data</button>
+          <button type="button" class="dot framework pswap" style="--x:3.2; --y:3; --xp:3; --yp:3" data-note="Steel flask carbon footprint">ISO 14067</button>
+          <button type="button" class="dot framework flip pswap" style="--x:3; --y:3; --xp:3.2; --yp:3" data-note="SSAB target pathway">SBTi</button>
+          <button type="button" class="dot pswap" style="--x:3; --y:3.2; --xp:3.15; --yp:3.2" data-note="EU ETS notebook · Kaggle courses">Python</button>
+          <button type="button" class="dot flip note-right" style="--x:2.5; --y:3.2; --xp:2.35; --yp:3.2" data-note="Steel flask carbon footprint">openLCA</button>
+          <button type="button" class="dot framework flip" style="--x:3.5; --y:2" data-note="MSc courses and own training" data-lead="Learned in">EU Taxonomy</button>
+          <button type="button" class="dot flip note-right" style="--x:2; --y:4" data-note="Norrköping flood map · earlier GIS roles">QGIS</button>
 
           <p class="axis axis-x">Demand in roles I'm aiming for →</p>
           <p class="axis axis-y">My experience →</p>
@@ -788,6 +808,11 @@
             <span class="file-info">15 sheets · 9.5 MB</span>
           </li>
           <li>
+            <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4"/></svg></span>
+            <span class="s-text"><small>CV</small><a href="Sumera_Sulaiman_S_CV.pdf" download>Download the PDF ↓</a></span>
+            <span class="file-info">2 pages · 65 KB</span>
+          </li>
+          <li>
             <span class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 7.5a2 2 0 1 1 0 4a2 2 0 0 1 0-4"/></svg></span>
             <span class="s-text"><small>Based in</small>Linköping, Sweden</span>
           </li>
@@ -811,7 +836,7 @@
       </div>
       <div class="pl-cell">
         <small>Version history</small>
-        <span><b>v1.1</b> · 28 Dec 2026 · now with sound and access</span>
+        <span><b>v1.2</b> · 1 Jan 2027 · now with my CV and a clearer skills matrix</span>
       </div>
       <div class="pl-cell">
         <small>This visit's footprint</small>
@@ -819,7 +844,7 @@
       </div>
       <div class="pl-cell">
         <small>Built with</small>
-        <span>HTML, CSS and JavaScript · no frameworks, no trackers</span>
+        <span>HTML, CSS and JavaScript · designed and built with AI-assisted coding · no frameworks, no trackers</span>
       </div>
       <div class="pl-cell pl-wide">
         <span class="barcode" aria-hidden="true"></span>
