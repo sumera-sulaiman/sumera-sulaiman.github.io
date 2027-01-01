@@ -17,7 +17,9 @@ Under the EU's new ecodesign rules, many products will carry a Digital Product P
 | **Use** | A skills materiality matrix, scored like a double materiality assessment |
 | **End of life** | A postcard for your feedback, a contact card, and a recycle loop that takes you back to the start |
 
-There's also a night mode with the northern lights, calm generated music, and a Swedish word of the day.
+There's also a night mode with the northern lights, calm generated music, a spoken Swedish word of the day, and an Access menu with calm mode, larger text and an easy-read font. A Skip button goes straight past the passport to the content.
+
+You can download my [assembly manual (PDF)](https://sumera-sulaiman.github.io/Sumera_Sulaiman_Assembly_Manual.pdf) and my [CV (PDF)](https://sumera-sulaiman.github.io/Sumera_Sulaiman_S_CV.pdf).
 
 ## Projects featured
 
@@ -35,10 +37,19 @@ Each project has its own repository on my [GitHub profile](https://github.com/su
 
 ## How it's built
 
-- Plain HTML, CSS and JavaScript, with no frameworks and no trackers
+- Plain HTML, CSS and JavaScript, designed and built with AI-assisted coding, with no frameworks and no trackers
 - Images are compressed WebP, and the page estimates the footprint of each visit with the Sustainable Web Design Model
+- Works with a keyboard and screen readers, checked with the axe accessibility test
 - Hosted on GitHub Pages
 - Background landscape: public-domain watercolour. Sky, aurora and shore photos: Unsplash licence
+
+## Version history
+
+| Version | Date | What changed |
+|---|---|---|
+| v1.2 | 1 Jan 2027 | CV download, experience scale and new skills in the matrix, updated project cards and manual sheets, link preview image, tab icon, Skip button, phone fixes |
+| v1.1 | 28 Dec 2026 | Sound, spoken Swedish word of the day, Access menu, smoother first load |
+| v1.0 | 27 Dec 2026 | First version of the Digital Product Passport site |
 
 ## Contact
 
